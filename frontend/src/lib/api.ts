@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import type { SignDef } from './vocab'
 
 const KEY = 'ishara.api'
@@ -6,6 +7,9 @@ const KEY = 'ishara.api'
 export function apiBase(): string {
   return (localStorage.getItem(KEY) ?? import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 }
+
+/** The installed app has no page origin to fall back on, so it needs an address. */
+export const needsServer = () => apiBase() === '' && Capacitor.isNativePlatform()
 
 export function setApiBase(url: string) {
   if (url.trim()) localStorage.setItem(KEY, url.trim())

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ishara</string>
+    <string name="title_activity_main">Ishara</string>
+    <string name="package_name">ma.bits.ishara</string>
+    <string name="custom_url_scheme">ma.bits.ishara</string>
+</resources>
