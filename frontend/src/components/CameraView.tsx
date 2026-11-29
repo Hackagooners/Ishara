@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import { type HandFrame, useHandTracker } from '../hooks/useHandTracker'
 import { useT } from '../lib/i18n'
 
-export type Overlay = { label: string; progress: number; tone: 'idle' | 'sign' | 'done' }
+export type { Overlay } from '../lib/session'
+import type { Overlay } from '../lib/session'
 
 type Props = {
   facing: 'user' | 'environment'

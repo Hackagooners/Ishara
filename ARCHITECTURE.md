@@ -48,8 +48,9 @@ Two directions share one screen:
 | Path | What |
 | --- | --- |
 | `frontend/` | React + Vite + TypeScript + Tailwind single-page app; Capacitor Android project in `frontend/android/` |
-| `frontend/src/lib/` | Recognition core: `features.ts`, `classifier.ts`, `dwell.ts` (unit tested), API clients, i18n |
-| `frontend/src/hooks/useHandTracker.ts` | Camera + MediaPipe loop, skeleton overlay, adaptive frame rate |
+| `frontend/src/lib/` | Recognition core, all pure and unit tested: `features.ts` (pose vector), `classifier.ts` (k-NN), `dwell.ts` (hold to confirm), `session.ts` (what happens on each frame), `compose.ts` (offline sentence); API clients, i18n |
+| `frontend/src/hooks/` | `useHandTracker` (camera + MediaPipe loop, skeleton, adaptive frame rate), `useConversation` (signs, history, both directions, offline behaviour), `useServerHealth`, `useLanguage` |
+| `frontend/src/components/` | `CameraView`, `Conversation`, `History`, `ListenButton`, `TeachPanel`, `SettingsDialog`; `App.tsx` only wires them together |
 | `backend/app/` | FastAPI service: `llm.py` (DeepSeek), `tts.py` (Golha client), `stt.py` (faster-whisper), `main.py` (routes) |
 | `tts/` | Container for the Golha Darija TTS server (Chatterbox Multilingual + Darija LoRA) |
 | `Dockerfile`, `docker-compose.yml` | One image for web app + API; compose with the TTS service and an optional tunnel |
@@ -169,9 +170,10 @@ to the server over HTTP on the private network.
 
 - `backend/tests`: 24 tests (pytest) for validation, the DeepSeek client and its
   fallbacks, WAV merging, TTS and STT endpoints, with mocked upstreams.
-- `frontend/src/lib/*.test.ts`: 10 tests (vitest) for feature invariance (position, size,
+- `frontend/src/lib/*.test.ts`: 16 tests (vitest) for feature invariance (position, size,
   mirrored hands), the classifier (nearest sign, rejection), the hold-to-confirm state
-  machine and the on-phone sentence fallback.
+  machine, the per-frame session (sampling rate while teaching, accept-once, unknown poses)
+  and the on-phone sentence fallback.
 - GitHub Actions on every pull request: backend lint (ruff) + tests, frontend lint
   (oxlint) + tests + build, and an Android APK build uploaded as an artifact.
 - End to end (`e2e/`): the app is driven in headless Chrome with real hand photos as the
