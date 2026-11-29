@@ -7,6 +7,7 @@ import { TeachPanel } from './components/TeachPanel'
 import type { HandFrame } from './hooks/useHandTracker'
 import { getHealth, needsServer, toFrench, translate } from './lib/api'
 import { classify } from './lib/classifier'
+import { composeLocally } from './lib/compose'
 import { Dwell } from './lib/dwell'
 import { toFeatures } from './lib/features'
 import { play, speakOnDevice, synthesize } from './lib/speech'
@@ -132,6 +133,10 @@ export default function App() {
   }
 
   const voice = async (id: number, text: string) => {
+    if (online === false) {
+      speakOnDevice(text) // server unreachable: do not wait for a timeout
+      return
+    }
     setMessages((m) => m.map((x) => (x.id === id ? { ...x, speaking: true } : x)))
     try {
       const audio = await synthesize(text)
@@ -152,14 +157,13 @@ export default function App() {
     if (glosses.length === 0) return
     setBusy(true)
     try {
-      const r = await translate(glosses)
+      // Without the server the sentence is built on the phone, so the signer is never stuck.
+      const r = online === false ? composeLocally(glosses) : await translate(glosses).catch(() => composeLocally(glosses))
       const id = nextId++
       setMessages((m) => [{ id, who: 'signer', darija: r.darija, french: r.french }, ...m])
       setGlosses([])
       setPicker(false)
       voice(id, r.darija)
-    } catch (e) {
-      alert(`${t('translateError')}: ${e instanceof Error ? e.message : e}`)
     } finally {
       setBusy(false)
     }

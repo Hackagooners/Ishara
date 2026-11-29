@@ -126,6 +126,7 @@ Every part degrades instead of breaking the conversation:
 | Failure | What the user gets |
 | --- | --- |
 | No DeepSeek key, or DeepSeek down / bad output | The sign meanings joined, in Darija and French |
+| Server unreachable (no network, Tailscale off) | The sentence is built on the phone from the sign meanings and spoken with the phone's own voice, without waiting for a timeout |
 | Server voice unavailable | The phone's own text-to-speech (Android TTS / Web Speech) |
 | A sign is not recognised | Pick it from the sign list |
 | Speech recognition not ready | Clear message; the conversation can continue by signs and picker |
@@ -168,9 +169,9 @@ to the server over HTTP on the private network.
 
 - `backend/tests`: 24 tests (pytest) for validation, the DeepSeek client and its
   fallbacks, WAV merging, TTS and STT endpoints, with mocked upstreams.
-- `frontend/src/lib/recognition.test.ts`: 9 tests (vitest) for feature invariance
-  (position, size, mirrored hands), the classifier (nearest sign, rejection) and the
-  hold-to-confirm state machine.
+- `frontend/src/lib/*.test.ts`: 10 tests (vitest) for feature invariance (position, size,
+  mirrored hands), the classifier (nearest sign, rejection), the hold-to-confirm state
+  machine and the on-phone sentence fallback.
 - GitHub Actions on every pull request: backend lint (ruff) + tests, frontend lint
   (oxlint) + tests + build, and an Android APK build uploaded as an artifact.
 - End to end, before the demo: the app was driven in Chrome with real hand photos as the

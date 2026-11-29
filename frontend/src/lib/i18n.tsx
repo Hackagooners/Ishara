@@ -44,7 +44,6 @@ const fr = {
   importModel: 'Importer',
   teachHelp:
     'Choisissez un signe, appuyez sur Enregistrer et faites le signe pendant 3 secondes en bougeant un peu la main. Faites 2–3 enregistrements par signe.',
-  translateError: 'Traduction impossible',
   listen: "Écouter l'interlocuteur",
   stopListening: 'Terminer',
   transcribing: 'Transcription…',
@@ -96,7 +95,6 @@ const ar: typeof fr = {
   exportModel: 'تصدير',
   importModel: 'استيراد',
   teachHelp: 'ختار إشارة، ورك على سجل، ودير الإشارة 3 ثواني وحرك يدك شوية. دير 2 ولا 3 تسجيلات لكل إشارة.',
-  translateError: 'الترجمة ما خدماتش',
   listen: 'سمع للي كيهضر',
   stopListening: 'سالي',
   transcribing: 'كنكتبو…',

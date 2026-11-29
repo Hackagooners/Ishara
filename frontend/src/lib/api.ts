@@ -29,7 +29,7 @@ export type Health = { status: string; llm: boolean }
 
 export const getHealth = () => call<Health>('/api/health', undefined, 4000)
 
-export type Translation = { darija: string; french: string; source: 'llm' | 'fallback' }
+export type Translation = { darija: string; french: string; source: 'llm' | 'fallback' | 'offline' }
 
 export const translate = (signs: SignDef[]) =>
   call<Translation>('/api/translate', {
