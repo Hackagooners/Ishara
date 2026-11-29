@@ -2,3 +2,123 @@
 
 Ishara helps a deaf person who signs Moroccan Sign Language (LSM) and a hearing
 person who speaks Darija talk to each other through one phone.
+
+- **Signer → hearing person:** the phone camera reads the hand signs, the signs
+  become one Darija sentence (and its French translation), and the phone says it
+  out loud.
+- **Hearing person → signer:** the hearing person taps the mic and talks; the
+  phone shows what they said, in large text, for the signer to read.
+
+```
+ phone (app)                                  desktop with the GPU (docker compose)
+ ┌───────────────────────────┐                ┌──────────────────────────────────────────┐
+ │ camera → MediaPipe Hands  │                │ app :8787                                │
+ │   → k-NN sign classifier  │  signs ─────▶  │   /api/translate  → DeepSeek (Darija+FR) │
+ │   → hold-to-confirm       │  text  ─────▶  │   /api/speak      → tts :8020 (Golha)    │
+ │ mic recording             │  audio ─────▶  │   /api/transcribe → Whisper Darija (GPU) │
+ │ history, FR / AR UI       │  ◀──── result  │   serves the web app at /                │
+ └───────────────────────────┘                └──────────────────────────────────────────┘
+```
+
+Hand tracking and sign recognition run on the phone. Only sign names, text and
+the mic recording go to the server; no camera image ever leaves the phone.
+
+## Run the server (the gaming desktop)
+
+Needs Docker with NVIDIA GPU support:
+
+- **Windows:** Docker Desktop with the WSL 2 backend and a recent NVIDIA driver
+  (GPU support is built in).
+- **Linux:** Docker plus the NVIDIA Container Toolkit.
+
+```bash
+cp .env.example .env          # put the DeepSeek key in DEEPSEEK_API_KEY
+docker compose up -d --build
+docker compose logs -f        # first start downloads ~3.5 GB (TTS) + ~1.5 GB (STT)
+```
+
+Open `http://localhost:8787`. The dot next to the title is green when the server
+answers. `http://localhost:8787/api/health` shows which parts are ready
+(`llm`, `tts`, `stt`). TTS needs a few minutes after the first start.
+
+Both models fit together on a 12 GB RTX 3060.
+
+### Reaching the server from the phone
+
+- **Same Wi-Fi:** use the desktop's LAN address, e.g. `http://192.168.1.20:8787`
+  (on Windows, allow port 8787 through the firewall).
+- **Anywhere (venue Wi-Fi, mobile data):** start the tunnel and use the
+  `https://….trycloudflare.com` address it prints:
+
+  ```bash
+  docker compose --profile tunnel up -d
+  docker compose logs tunnel | grep trycloudflare
+  ```
+
+  The address changes each time the tunnel restarts.
+
+Enter the address in the app under **⚙ Réglages**. The https address also works
+straight in the phone's browser (camera access in a browser needs https).
+
+## The Android app
+
+Download `ishara.apk` from the latest
+[release](https://github.com/Hackagooners/Ishara/releases) (or the `ishara-apk`
+artifact of any CI run), open it on the phone, and allow installing from that
+source. On first launch the app asks for the server address; it also asks for
+camera and microphone access.
+
+To build it yourself (JDK 21 and the Android SDK, `ANDROID_HOME` set):
+
+```bash
+cd frontend && npm install && npm run apk
+# → frontend/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Teaching the signs
+
+The app ships with a starter list of 18 signs (greetings, needs, health,
+directions) but no recordings. Recognition is based on recordings of the person
+who will sign:
+
+1. Open **Apprendre les signes**, pick a sign, tap **Enregistrer 3 s**, and hold
+   the sign in front of the camera, moving the hand a little.
+2. Make 2–3 takes per sign, in the light and at the distance of the demo.
+3. Add any sign with **Ajouter un signe** (identifier, Darija, French).
+4. **Exporter** saves everything as `model.json`. Put that file in
+   `frontend/public/model.json` and rebuild, and every fresh install starts with
+   those signs.
+
+In **Conversation**, hold a sign until the bar fills (about 0.7 s). Lower the
+hand or change sign to add the next one. **Choisir un signe** adds a sign by
+hand if recognition has trouble. **Dire** builds the sentence and says it.
+
+## Development
+
+```bash
+# API on :8787 (no GPU needed; leave STT_MODEL / TTS_URL empty to turn those off)
+cd backend && uv sync && uv run uvicorn app.main:app --reload --port 8787
+
+# web app on :5173, proxies /api to :8787
+cd frontend && npm install && npm run dev
+```
+
+Tests: `cd backend && uv run pytest` and `cd frontend && npm test`.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `DEEPSEEK_API_KEY` | — | Turns on sentence building. Without it the sign meanings are joined. |
+| `DEEPSEEK_MODEL` | `deepseek-chat` | Chat model. |
+| `TTS_URL` | — (compose: `http://tts:8020`) | Golha server. Empty = no server voice; the phone uses its own voice. |
+| `TTS_TEMPERATURE` | `0.1` | Low = the same sentence sounds the same each time. |
+| `STT_MODEL` | — (compose: `kawtarBld/Morocco-Darija-STT-large-ct2`) | Whisper model. Empty = no transcription. |
+| `STT_DEVICE` / `STT_COMPUTE_TYPE` | `auto` / `default` (compose: `cuda` / `int8_float16`) | Where Whisper runs. |
+| `STT_LANGUAGE` | `ar` | Default language for transcription. |
+| `ALLOWED_ORIGINS` | `*` | CORS allowlist. |
+
+## Licences of the models
+
+- Golha Darija TTS (`Oussamamaat/golha-darija-tts`): CC-BY-NC-4.0, demo and
+  non-commercial use only.
+- Morocco-Darija-STT-large (CTranslate2 build `kawtarBld/Morocco-Darija-STT-large-ct2`): Apache-2.0.
+- MediaPipe Hand Landmarker: Apache-2.0.

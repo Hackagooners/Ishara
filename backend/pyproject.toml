@@ -12,6 +12,11 @@ dependencies = [
 [project.optional-dependencies]
 # Speech-to-text runs on the GPU host; CI and laptops can skip it.
 stt = ["faster-whisper>=1.1", "av>=12,<16"]
+# CUDA 12 / cuDNN 9 runtime for faster-whisper on NVIDIA GPUs (Docker image).
+gpu = [
+    "nvidia-cublas-cu12; sys_platform == 'linux'",
+    "nvidia-cudnn-cu12>=9,<10; sys_platform == 'linux'",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]

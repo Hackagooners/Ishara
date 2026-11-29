@@ -1,0 +1,62 @@
+# docker compose up -d --build                    app + Darija TTS on the GPU
+# docker compose --profile tunnel up -d --build   also a public https URL (see `docker compose logs tunnel`)
+
+services:
+  app:
+    build: .
+    image: ishara-app
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TTS_URL: http://tts:8020
+      STT_MODEL: ${STT_MODEL:-kawtarBld/Morocco-Darija-STT-large-ct2}
+      STT_DEVICE: ${STT_DEVICE:-cuda}
+      STT_COMPUTE_TYPE: ${STT_COMPUTE_TYPE:-int8_float16}
+    volumes:
+      - app-models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Golha Darija TTS. First start downloads ~3.5 GB and takes several minutes.
+  tts:
+    build: ./tts
+    image: ishara-tts
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - tts-models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request,sys; sys.exit(0 if json.load(urllib.request.urlopen('http://localhost:8020/health')).get('ready') else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15m
+
+  # Public https address without opening router ports (Cloudflare quick tunnel, no account).
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://app:8787
+    depends_on: [app]
+    restart: unless-stopped
+
+volumes:
+  app-models:
+  tts-models:
