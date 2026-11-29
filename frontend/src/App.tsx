@@ -153,6 +153,7 @@ export default function App() {
       const id = nextId++
       setMessages((m) => [{ id, who: 'signer', darija: r.darija, french: r.french }, ...m])
       setGlosses([])
+      setPicker(false)
       dwell.current.reset()
       voice(id, r.darija)
     } catch (e) {
@@ -217,7 +218,7 @@ export default function App() {
               {glosses.map((g, i) => (
                 <button
                   key={i}
-                  onClick={() => setGlosses(glosses.filter((_, j) => j !== i))}
+                  onClick={() => setGlosses((g) => g.filter((_, j) => j !== i))}
                   className="rounded-full bg-sky-100 px-3 py-1"
                 >
                   <span dir="rtl">{g.ar}</span> <span className="text-xs text-slate-500">{g.fr}</span>
@@ -229,7 +230,7 @@ export default function App() {
               <button onClick={() => setPicker(!picker)} className="rounded-lg border bg-white py-3">
                 {t('pick')}
               </button>
-              <button onClick={() => setGlosses(glosses.slice(0, -1))} className="rounded-lg border bg-white py-3">
+              <button onClick={() => setGlosses((g) => g.slice(0, -1))} className="rounded-lg border bg-white py-3">
                 {t('undo')}
               </button>
               <button onClick={() => setGlosses([])} className="rounded-lg border bg-white py-3">
@@ -249,7 +250,7 @@ export default function App() {
                 {model.signs.map((s) => (
                   <button
                     key={s.gloss}
-                    onClick={() => setGlosses([...glosses, s])}
+                    onClick={() => setGlosses((g) => [...g, s])}
                     className="rounded-lg border border-slate-200 bg-white px-2 py-2"
                   >
                     <div dir="rtl">{s.ar}</div>

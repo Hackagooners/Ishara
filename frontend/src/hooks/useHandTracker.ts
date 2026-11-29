@@ -67,13 +67,18 @@ export function useHandTracker(
         const ctx = c.getContext('2d')!
         const draw = new DrawingUtils(ctx)
         let last = -1
+        let nextAt = 0
         const loop = () => {
           if (stopped) return
-          if (v.readyState >= 2 && v.currentTime !== last) {
+          const now = performance.now()
+          // At most ~15 detections a second, fewer on slow devices, so the page stays responsive.
+          if (v.readyState >= 2 && v.currentTime !== last && now >= nextAt) {
             last = v.currentTime
             if (c.width !== v.videoWidth) c.width = v.videoWidth
             if (c.height !== v.videoHeight) c.height = v.videoHeight
-            const res = landmarker.detectForVideo(v, performance.now())
+            const res = landmarker.detectForVideo(v, now)
+            const took = performance.now() - now
+            nextAt = now + Math.max(66, took * 2)
             ctx.clearRect(0, 0, c.width, c.height)
             const hand = res.landmarks[0]
             if (hand) {

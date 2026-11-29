@@ -7,6 +7,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: true,
-    proxy: { '/api': 'http://localhost:8787' },
+    proxy: { '/api': process.env.API_PROXY ?? 'http://localhost:8787' },
   },
 })
