@@ -125,8 +125,9 @@ with your own hands; it is a stronger backup.
 
 ## Morning checklist
 
-1. **Server**: `curl http://100.78.82.98:8787/api/health` from any device on the tailnet must
-   show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
+1. **Server**: from a laptop on the tailnet, `deploy/desktop/check.sh` must print `All good.`
+   (it tests health, sentence, voice, transcription and French, with timings). Or at least
+   `curl http://100.78.82.98:8787/api/health` must show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
    `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice to warm up.
 2. **Phone**: install `ishara.apk` from the latest GitHub release, turn on the **Tailscale** app
    (same tailnet), open Ishara: the dot next to the title must be green. Amber means the server
