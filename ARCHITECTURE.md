@@ -122,6 +122,13 @@ WAV. Temperature 0.1 so the same sentence sounds the same each time.
 It loads in a background thread so the API is up immediately, and `/api/health` reports
 when it is ready. One GPU job at a time.
 
+We measured the settings with `backend/scripts/eval_stt.py` on 8 pharmacy-style Darija
+phrases spoken by Golha: mean character error rate ≈ 0.22 with the current settings, and
+neither turning VAD off, adding a Darija context prompt, nor padding the start with silence
+changed it meaningfully (0.21–0.25). The same words failed in every variant, which points at
+the synthetic voice rather than the recogniser; the script is there to repeat the test with
+real recordings.
+
 ## When something fails
 
 Every part degrades instead of breaking the conversation:
