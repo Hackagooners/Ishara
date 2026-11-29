@@ -25,9 +25,12 @@ export async function startRecording(): Promise<Recording> {
   }
 }
 
-export async function transcribe(audio: Blob): Promise<{ text: string; language: string }> {
+export type SpeechLang = 'ar' | 'fr'
+
+export async function transcribe(audio: Blob, language: SpeechLang = 'ar'): Promise<{ text: string; language: string }> {
   const form = new FormData()
   form.append('audio', audio, audio.type.includes('mp4') ? 'speech.m4a' : 'speech.webm')
+  form.append('language', language)
   const res = await fetch(apiBase() + '/api/transcribe', {
     method: 'POST',
     body: form,

@@ -39,9 +39,11 @@ Two directions share one screen:
    an ordered list. **Dire** sends the list to `/api/translate`, which returns one
    Darija sentence (Arabic script) and its French translation. `/api/speak` returns the
    sentence as audio, and the phone plays it.
-2. **Hearing person → signer.** The hearing person taps the mic and talks. The clip goes
-   to `/api/transcribe`, and the Darija text is shown large in the history, with a French
-   translation from `/api/french` underneath. Tapping a message shows it full screen.
+2. **Hearing person → signer.** The hearing person taps the mic and talks, in Darija or in
+   French (a switch next to the mic; staff at counters often answer in French). The clip goes
+   to `/api/transcribe` with that language, and the text is shown large in the history; a
+   Darija transcript also gets a French translation from `/api/french`. Tapping a message
+   shows it full screen.
 
 ## Repository layout
 

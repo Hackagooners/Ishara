@@ -95,6 +95,10 @@ No per-minute fees.
 **Who pays?** Free for deaf users. Pharmacies, hospitals and administrations pay for a tablet
 at the counter, which is cheaper than an on-call interpreter.
 
+**What if the person at the counter speaks French?** The switch next to the mic sets
+Darija or French; French is transcribed as French (tested word for word), Darija also gets
+a French translation.
+
 **Does it work offline?** Hand tracking and sign recognition do. Sentence building, voice and
 transcription need the server today; smaller on-phone models are on the roadmap. If the server
 voice fails, the phone's own voice speaks.

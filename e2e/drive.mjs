@@ -3,6 +3,7 @@
 //   node drive.mjs <camera.y4m> recognize       hold the sign, print the overlay and the chips
 //   node drive.mjs <camera.y4m> say             recognise, then Dire; print the history
 //   MIC=<speech.wav> node drive.mjs <camera.y4m> listen   mic → transcript (+ French)
+//   (SPEECH_LANG=fr picks « Français » for the hearing person first)
 // Env: URL (default http://localhost:8787/), PROFILE (Chrome profile dir, keeps the taught signs),
 //      EXPECT / REJECT (exit code 1 unless the output contains / does not contain this text; CI).
 import puppeteer from 'puppeteer-core'
@@ -55,6 +56,8 @@ if (action === 'teach') {
   await wait(5500)
   report('taught:', await p.evaluate((g) => [...document.querySelectorAll('button')].find((x) => x.innerText.split('\n')[0] === g)?.innerText.replace(/\n/g, ' | '), gloss))
 } else if (action === 'listen') {
+  if (process.env.SPEECH_LANG === 'fr') await click('Français')
+  if (process.env.SPEECH_LANG === 'ar') await click('Darija')
   await click('Écouter')
   await wait(3500)
   await click('Terminer')

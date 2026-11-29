@@ -52,10 +52,11 @@ export function useConversation(online: boolean | null) {
     }
   }
 
-  /** What the hearing person said; French is added when the server can translate it. */
-  const heard = (text: string) => {
+  /** What the hearing person said; a Darija transcript also gets French when the server can. */
+  const heard = (text: string, lang: 'ar' | 'fr' = 'ar') => {
     const id = nextId++
     setMessages((m) => [{ id, who: 'speaker', darija: text }, ...m])
+    if (lang !== 'ar') return
     toFrench(text)
       .then((french) => french && patch(id, { french }))
       .catch(() => {})
