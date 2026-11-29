@@ -63,9 +63,10 @@ straight in the phone's browser (camera access in a browser needs https).
 ### desktop-jogfo07 (the demo machine)
 
 WSL 2 without the NVIDIA container runtime, so `deploy/desktop/compose.yml`
-passes the GPU in through `/dev/dxg`. That machine already runs a Golha server
-(container `ishara-tts-1`, ~8.6 GB of VRAM) and the app uses it instead of
-loading a second copy; Whisper adds ~2 GB (10.1 / 12 GB in total).
+passes the GPU in through `/dev/dxg`. Golha (~8.6 GB) and Whisper (~2 GB) share
+the 3060 (10.1 / 12 GB in total). Golha's weights are reused from the
+`ishara-backend_golha-models` volume. On that machine `.env` sets `COMPOSE_FILE`,
+so a plain `docker compose up -d` in `~/Hackaton/Ishara` includes the overrides.
 
 ```bash
 DEEPSEEK_API_KEY=... deploy/desktop/deploy.sh   # from a laptop on the tailnet; key only the first time

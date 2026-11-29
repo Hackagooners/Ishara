@@ -58,8 +58,7 @@ Backup plans, in order:
 
 1. **Server**: `curl http://100.78.82.98:8787/api/health` from any device on the tailnet must
    show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
-   `cd ~/Hackaton/Ishara && docker compose -f docker-compose.yml -f deploy/desktop/compose.yml up -d app`.
-   The old stack's `ishara-tts-1` container (Golha) must be running; it provides the voice.
+   `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice (Golha) to warm up.
 2. **Phone**: install `ishara.apk` from the latest GitHub release. Turn on the **Tailscale** app,
    signed in to the same tailnet. Open Ishara: the dot next to the title must be green.
 3. **Record the signs** (the step only you can do): **Apprendre les signes** → for each demo sign
