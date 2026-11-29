@@ -3,6 +3,8 @@
 html,
 body {
   background: #f8fafc;
+  /* Arabic-capable fonts first in line after the system UI font, so Arabic is always shaped. */
+  font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, sans-serif;
 }
 
 button {

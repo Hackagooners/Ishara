@@ -154,7 +154,6 @@ export default function App() {
       setMessages((m) => [{ id, who: 'signer', darija: r.darija, french: r.french }, ...m])
       setGlosses([])
       setPicker(false)
-      dwell.current.reset()
       voice(id, r.darija)
     } catch (e) {
       alert(`${t('translateError')}: ${e instanceof Error ? e.message : e}`)

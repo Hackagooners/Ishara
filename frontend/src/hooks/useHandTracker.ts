@@ -7,6 +7,15 @@ export type TrackerStatus = 'loading' | 'ready' | 'error'
 
 let landmarkerPromise: Promise<HandLandmarker> | null = null
 
+/** True when WebGL is emulated in software, where MediaPipe's GPU path is far slower than its CPU path. */
+function softwareWebGL(): boolean {
+  const gl = document.createElement('canvas').getContext('webgl2') ?? document.createElement('canvas').getContext('webgl')
+  if (!gl) return true
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
+  return /swiftshader|llvmpipe|softpipe|software/i.test(renderer)
+}
+
 function getLandmarker(): Promise<HandLandmarker> {
   landmarkerPromise ??= (async () => {
     const fileset = await FilesetResolver.forVisionTasks('./mediapipe')
@@ -19,6 +28,8 @@ function getLandmarker(): Promise<HandLandmarker> {
         minHandPresenceConfidence: 0.6,
         minTrackingConfidence: 0.5,
       })
+    const forced = localStorage.getItem('ishara.delegate')
+    if (forced === 'CPU' || (forced !== 'GPU' && softwareWebGL())) return make('CPU')
     try {
       return await make('GPU')
     } catch {
