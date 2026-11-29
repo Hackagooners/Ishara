@@ -9,6 +9,23 @@ person who speaks Darija talk to each other through one phone.
 - **Hearing person → signer:** the hearing person taps the mic and talks; the
   phone shows what they said, in large text, for the signer to read.
 
+<table>
+  <tr>
+    <td><img src="docs/screenshots/1-sign.png" width="200" alt="A sign recognised: شكرا · merci"></td>
+    <td><img src="docs/screenshots/2-conversation.png" width="200" alt="History with the signer's sentence and the hearing person's answer in Darija and French"></td>
+    <td><img src="docs/screenshots/3-enlarged.png" width="200" alt="An answer shown full screen"></td>
+    <td><img src="docs/screenshots/4-teach.png" width="200" alt="Teaching signs"></td>
+  </tr>
+  <tr>
+    <td>Hold a sign until the bar fills</td>
+    <td>Sentence spoken; the answer is transcribed, with French</td>
+    <td>Tap a message to show it full screen</td>
+    <td>Teach any sign in 3 seconds</td>
+  </tr>
+</table>
+
+<sub>Screenshots of the deployed app; the camera input was a sample hand photo from MediaPipe and the microphone input synthesised Darija speech.</sub>
+
 ```
  phone (app)                                  desktop with the GPU (docker compose)
  ┌───────────────────────────┐                ┌──────────────────────────────────────────┐
