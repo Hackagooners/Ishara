@@ -8,8 +8,9 @@ person who speaks Darija talk to each other through one phone.
 - **Signer → hearing person:** the phone camera reads the hand signs, the signs
   become one Darija sentence (and its French translation), and the phone says it
   out loud.
-- **Hearing person → signer:** the hearing person taps the mic and talks; the
-  phone shows what they said, in large text, for the signer to read.
+- **Hearing person → signer:** the hearing person taps the mic and talks, in Darija or
+  French; the phone shows what they said, in large text (with a French translation of
+  Darija), for the signer to read.
 
 <p align="center"><img src="docs/demo.gif" width="720" alt="Recorded demo: signs become a spoken Darija sentence, the pharmacist's spoken answer appears in Darija and French"></p>
 <p align="center"><sub>Recorded on the deployed app, with simulated inputs (sample hand photos as the camera, synthesised Darija as the microphone). Full video with sound: <code>ishara-demo.mp4</code> on the latest release.</sub></p>
@@ -135,9 +136,11 @@ who will sign:
 
 1. Open **Apprendre les signes**, pick a sign, tap **Enregistrer 3 s**, and hold
    the sign in front of the camera, moving the hand a little.
-2. Make 2–3 takes per sign, in the light and at the distance of the demo.
+2. Make 2–3 takes per sign, in the light and at the distance of the demo, until the
+   sign's count turns green (40+ samples; red = none, amber = not enough yet).
 3. Add any sign with **Ajouter un signe** (identifier, Darija, French).
-4. **Exporter** saves everything as `model.json`. Put that file in
+4. **Exporter** saves everything as `model.json` (in the Android app it opens the share
+   sheet: Drive, WhatsApp, Files…). Put that file in
    `frontend/public/model.json` and rebuild, and every fresh install starts with
    those signs.
 
