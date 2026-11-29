@@ -129,7 +129,9 @@ with your own hands; it is a stronger backup.
    (it tests health, sentence, voice, transcription and French, with timings). Or at least
    `curl http://100.78.82.98:8787/api/health` must show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
    `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice to warm up.
-2. **Phone**: install `ishara.apk` from the latest GitHub release, turn on the **Tailscale** app
+2. **Phone**: install `ishara.apk` from the latest GitHub release (from 0.3.11 on, every APK has
+   the same signature, so later updates install over it and keep the recorded signs; an
+   older one has to be uninstalled first), turn on the **Tailscale** app
    (same tailnet), open Ishara: the dot next to the title must be green. Amber means the server
    answers but a part is still warming up; ⚙ Réglages shows which (sentences, voice, listening).
 3. **Record the signs** (only you can do this): **Apprendre les signes** → for each demo sign
