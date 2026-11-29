@@ -40,7 +40,8 @@ Two directions share one screen:
    Darija sentence (Arabic script) and its French translation. `/api/speak` returns the
    sentence as audio, and the phone plays it.
 2. **Hearing person → signer.** The hearing person taps the mic and talks. The clip goes
-   to `/api/transcribe`, and the Darija text is shown large in the history.
+   to `/api/transcribe`, and the Darija text is shown large in the history, with a French
+   translation from `/api/french` underneath. Tapping a message shows it full screen.
 
 ## Repository layout
 
@@ -99,6 +100,7 @@ errors use one envelope: `{"error": {"code", "message"}}`.
 | --- | --- | --- |
 | `GET /api/health` | — | `{status, llm, tts, stt}`: which parts are ready |
 | `POST /api/translate` | `{signs: [{gloss, ar, fr}]}`, 1–32 signs | `{darija, french, source: "llm" \| "fallback"}` |
+| `POST /api/french` | `{text}`, ≤ 600 chars (a Darija transcript) | `{french}`, `null` when unavailable |
 | `POST /api/speak` | `{text}`, ≤ 400 chars | `audio/wav`, or `503 TTS_UNAVAILABLE` |
 | `POST /api/transcribe` | multipart `audio` (≤ 10 MB), optional `language` ar/fr | `{text, language}`, or `503 STT_UNAVAILABLE` |
 
@@ -138,7 +140,10 @@ Every part degrades instead of breaking the conversation:
 
 ## Inclusive design
 
-- One screen, large touch targets, large text for what the hearing person said.
+- One screen, large touch targets, large text for what the hearing person said, and a
+  full-screen view of any message to show to the other person.
+- The phone vibrates when a sign is accepted: the signer gets no audio confirmation.
+- New messages are announced to screen readers (`aria-live`).
 - French and Arabic interface with right-to-left layout; output in Darija (Arabic
   script) and French, so both literate audiences can read it.
 - Teach-by-example works for any signer, including people whose hand shapes differ
@@ -161,7 +166,7 @@ to the server over HTTP on the private network.
 
 ## Testing and CI
 
-- `backend/tests`: 21 tests (pytest) for validation, the DeepSeek client and its
+- `backend/tests`: 24 tests (pytest) for validation, the DeepSeek client and its
   fallbacks, WAV merging, TTS and STT endpoints, with mocked upstreams.
 - `frontend/src/lib/recognition.test.ts`: 9 tests (vitest) for feature invariance
   (position, size, mirrored hands), the classifier (nearest sign, rejection) and the
