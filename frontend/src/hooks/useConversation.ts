@@ -75,6 +75,7 @@ export function useConversation(online: boolean | null) {
     removeAt: (i: number) => setGlosses((g) => g.filter((_, j) => j !== i)),
     undo: () => setGlosses((g) => g.slice(0, -1)),
     clear: () => setGlosses([]),
+    clearHistory: () => setMessages([]),
     say,
     heard,
     replay,
