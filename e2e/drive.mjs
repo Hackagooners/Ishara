@@ -3,7 +3,8 @@
 //   node drive.mjs <camera.y4m> recognize       hold the sign, print the overlay and the chips
 //   node drive.mjs <camera.y4m> say             recognise, then Dire; print the history
 //   MIC=<speech.wav> node drive.mjs <camera.y4m> listen   mic → transcript (+ French)
-// Env: URL (default http://localhost:8787/), PROFILE (Chrome profile dir, keeps the taught signs).
+// Env: URL (default http://localhost:8787/), PROFILE (Chrome profile dir, keeps the taught signs),
+//      EXPECT / REJECT (exit code 1 unless the output contains / does not contain this text; CI).
 import puppeteer from 'puppeteer-core'
 
 const [video, action, gloss] = process.argv.slice(2)
@@ -33,6 +34,12 @@ const click = (t) => p.evaluate((t) => {
   btn?.click()
   return !!btn
 }, t)
+let output = ''
+const report = (...parts) => {
+  const line = parts.join(' ')
+  output += line + '\n'
+  console.log(line)
+}
 const history = () => p.evaluate(() => [...document.querySelectorAll('li')].map((l) => l.innerText.replace(/\n/g, ' | ')))
 
 await p.goto(URL_, { waitUntil: 'load' })
@@ -46,22 +53,30 @@ if (action === 'teach') {
   await wait(300)
   await click('Enregistrer 3 s')
   await wait(5500)
-  console.log('taught:', await p.evaluate((g) => [...document.querySelectorAll('button')].find((x) => x.innerText.split('\n')[0] === g)?.innerText.replace(/\n/g, ' | '), gloss))
+  report('taught:', await p.evaluate((g) => [...document.querySelectorAll('button')].find((x) => x.innerText.split('\n')[0] === g)?.innerText.replace(/\n/g, ' | '), gloss))
 } else if (action === 'listen') {
   await click('Écouter')
   await wait(3500)
   await click('Terminer')
   await wait(9000)
-  console.log('history:', JSON.stringify(await history()))
+  report('history:', JSON.stringify(await history()))
 } else {
   await wait(4000) // hold the sign
   const label = await p.evaluate(() => document.querySelector('.text-center.text-lg')?.textContent)
   const chips = await p.evaluate(() => [...document.querySelectorAll('.rounded-full.bg-sky-100')].map((c) => c.innerText.replace(/\n/g, ' ')))
-  console.log('overlay:', label, '| chips:', JSON.stringify(chips))
+  report('overlay:', label, '| chips:', JSON.stringify(chips))
   if (action === 'say') {
     await click('Dire')
     await wait(6000)
-    console.log('history:', JSON.stringify(await history()))
+    report('history:', JSON.stringify(await history()))
   }
 }
 await b.close()
+if (process.env.EXPECT && !output.includes(process.env.EXPECT)) {
+  console.error(`expected output to contain ${JSON.stringify(process.env.EXPECT)}`)
+  process.exit(1)
+}
+if (process.env.REJECT && output.includes(process.env.REJECT)) {
+  console.error(`output must not contain ${JSON.stringify(process.env.REJECT)}`)
+  process.exit(1)
+}
