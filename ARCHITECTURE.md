@@ -98,7 +98,7 @@ errors use one envelope: `{"error": {"code", "message"}}`.
 
 | Endpoint | In | Out |
 | --- | --- | --- |
-| `GET /api/health` | — | `{status, llm, tts, stt}`: which parts are ready |
+| `GET /api/health` | — | `{status, llm, tts, stt}`: which parts are ready (the app's header dot is green / amber / red, and ⚙ lists each part) |
 | `POST /api/translate` | `{signs: [{gloss, ar, fr}]}`, 1–32 signs | `{darija, french, source: "llm" \| "fallback"}` |
 | `POST /api/french` | `{text}`, ≤ 600 chars (a Darija transcript) | `{french}`, `null` when unavailable |
 | `POST /api/speak` | `{text}`, ≤ 400 chars | `audio/wav`, or `503 TTS_UNAVAILABLE` |
