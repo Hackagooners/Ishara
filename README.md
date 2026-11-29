@@ -141,6 +141,9 @@ who will sign:
 2. Make 2–3 takes per sign, in the light and at the distance of the demo, until the
    sign's count turns green (40+ samples; red = none, amber = not enough yet).
 3. Add any sign with **Ajouter un signe** (identifier, Darija, French).
+
+   Recognition works on a still hand shape: give each sign a shape that differs from the
+   others in the fingers, not only in where the hand is.
 4. **Exporter** saves everything as `model.json` (in the Android app it opens the share
    sheet: Drive, WhatsApp, Files…). Put that file in
    `frontend/public/model.json` and rebuild, and every fresh install starts with

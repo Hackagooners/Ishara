@@ -136,6 +136,11 @@ with your own hands; it is a stronger backup.
    (ANA, MRID, BGHIT, TBIB, SALAM, SHUKRAN at least) do 2–3 takes of **Enregistrer 3 s** in the
    room's light, moving the hand a little, until each count turns green (40+ samples).
    **Exporter** opens the share sheet: save `model.json` to Drive or send it to yourself.
+   **Choosing the hand shapes.** Ishara recognises a still hand shape, one hand. For each demo
+   word, record the most recognisable still moment of its LSM sign (for a sign with movement,
+   its start or end position), and make sure no two demo words share the same hand shape:
+   vary the fingers, not just the position of the hand. Then check in **Conversation** that
+   each one is recognised as itself before moving on.
 4. **Rehearse** the runbook twice. Hold each sign still until the bar is full; lower the hand
    between two identical signs.
 5. Phone volume up, battery charged, screen timeout off. After rehearsing, tap
