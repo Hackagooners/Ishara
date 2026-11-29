@@ -65,6 +65,7 @@ def main() -> None:
         '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
         '    <color name="ic_launcher_background">#0284C7</color>\n</resources>\n'
     )
+    badge(192, round_=False).save(Path(__file__).resolve().parent.parent / "public/favicon.png")
     print("icons and splash screens written to", RES)
 
 

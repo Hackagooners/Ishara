@@ -19,6 +19,9 @@ from .config import Settings
 from .stt import STT
 
 logging.basicConfig(level=logging.INFO, format="[%(name)s] %(message)s")
+# Every outgoing request (health polls, model downloads) would otherwise be logged.
+for noisy in ("httpx", "httpx2", "huggingface_hub"):
+    logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
 class Sign(BaseModel):

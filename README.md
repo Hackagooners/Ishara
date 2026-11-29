@@ -60,6 +60,22 @@ Both models fit together on a 12 GB RTX 3060.
 Enter the address in the app under **⚙ Réglages**. The https address also works
 straight in the phone's browser (camera access in a browser needs https).
 
+### desktop-jogfo07 (the demo machine)
+
+WSL 2 without the NVIDIA container runtime, so `deploy/desktop/compose.yml`
+passes the GPU in through `/dev/dxg`. That machine already runs a Golha server
+(container `ishara-tts-1`, ~8.6 GB of VRAM) and the app uses it instead of
+loading a second copy; Whisper adds ~2 GB (10.1 / 12 GB in total).
+
+```bash
+DEEPSEEK_API_KEY=... deploy/desktop/deploy.sh   # from a laptop on the tailnet; key only the first time
+```
+
+It is reachable on the tailnet at `http://100.78.82.98:8787`
+(`http://desktop-jogfo07.galago-ayu.ts.net:8787`), which is also the Android
+app's default server. The phone needs the Tailscale app, signed in to the same
+tailnet.
+
 ## The Android app
 
 Download `ishara.apk` from the latest
