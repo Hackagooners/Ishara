@@ -1,0 +1,44 @@
+# Overrides for desktop-jogfo07 (WSL 2, RTX 3060 12 GB, no NVIDIA container runtime).
+#   docker compose -f docker-compose.yml -f deploy/desktop/compose.yml up -d --build
+#
+# The GPU reaches containers through WSL's /dev/dxg and driver libraries.
+# A Golha server is already running on this machine (container ishara-tts-1, ~8.6 GB VRAM),
+# so the app uses it instead of starting a second copy, which would not fit in 12 GB.
+# To run this project's own Golha instead: --profile own-tts and TTS_URL=http://tts:8020.
+name: bits
+
+services:
+  app:
+    deploy: !reset {}
+    devices:
+      - /dev/dxg
+    volumes:
+      - app-models:/models
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+    environment:
+      TTS_URL: ${TTS_URL:-http://ishara-tts-1:8020}
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib:/opt/venv/lib/python3.12/site-packages/nvidia/cublas/lib:/opt/venv/lib/python3.12/site-packages/nvidia/cudnn/lib
+    networks:
+      - default
+      - golha
+
+  tts:
+    profiles: ["own-tts"]
+    deploy: !reset {}
+    devices:
+      - /dev/dxg
+    volumes:
+      - tts-models:/models
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+    environment:
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib
+
+networks:
+  golha:
+    external: true
+    name: ishara_default
+
+volumes:
+  tts-models:
+    external: true
+    name: ishara-backend_golha-models
