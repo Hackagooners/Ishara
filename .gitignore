@@ -25,3 +25,4 @@ frontend/android/local.properties
 .idea/
 .vscode/
 .DS_Store
+!frontend/.env.android
