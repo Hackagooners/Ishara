@@ -25,7 +25,10 @@ async function call<T>(path: string, init?: RequestInit, timeoutMs = 30000): Pro
   return res.json() as Promise<T>
 }
 
-export type Health = { status: string; llm: boolean }
+export type Health = { status: string; llm: boolean; tts?: boolean; stt?: boolean }
+
+/** True when every part of the server is ready (sentences, voice, listening). */
+export const allReady = (h: Health) => h.llm && h.tts !== false && h.stt !== false
 
 export const getHealth = () => call<Health>('/api/health', undefined, 4000)
 

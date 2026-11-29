@@ -120,7 +120,8 @@ with your own hands; it is a stronger backup.
    show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
    `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice to warm up.
 2. **Phone**: install `ishara.apk` from the latest GitHub release, turn on the **Tailscale** app
-   (same tailnet), open Ishara: the dot next to the title must be green.
+   (same tailnet), open Ishara: the dot next to the title must be green. Amber means the server
+   answers but a part is still warming up; ⚙ Réglages shows which (sentences, voice, listening).
 3. **Record the signs** (only you can do this): **Apprendre les signes** → for each demo sign
    (ANA, MRID, BGHIT, TBIB, SALAM, SHUKRAN at least) do 2–3 takes of **Enregistrer 3 s** in the
    room's light, moving the hand a little. **Exporter** to keep a copy.

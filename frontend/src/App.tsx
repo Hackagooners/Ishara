@@ -5,7 +5,7 @@ import { ListenButton } from './components/ListenButton'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TeachPanel } from './components/TeachPanel'
 import type { HandFrame } from './hooks/useHandTracker'
-import { getHealth, needsServer, toFrench, translate } from './lib/api'
+import { allReady, getHealth, type Health, needsServer, toFrench, translate } from './lib/api'
 import { classify } from './lib/classifier'
 import { composeLocally } from './lib/compose'
 import { Dwell } from './lib/dwell'
@@ -37,6 +37,7 @@ export default function App() {
   const [picker, setPicker] = useState(false)
   const [settings, setSettings] = useState(needsServer)
   const [online, setOnline] = useState<boolean | null>(null)
+  const [health, setHealth] = useState<Health | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')
 
@@ -59,8 +60,14 @@ export default function App() {
   useEffect(() => {
     const check = () =>
       getHealth()
-        .then(() => setOnline(true))
-        .catch(() => setOnline(false))
+        .then((h) => {
+          setHealth(h)
+          setOnline(true)
+        })
+        .catch(() => {
+          setHealth(null)
+          setOnline(false)
+        })
     check()
     const id = setInterval(check, 10000)
     return () => clearInterval(id)
@@ -175,8 +182,16 @@ export default function App() {
         <header className="flex items-center gap-2">
           <h1 className="text-2xl font-bold">Ishara</h1>
           <span
-            title={online ? t('online') : t('offline')}
-            className={`h-3 w-3 rounded-full ${online == null ? 'bg-slate-300' : online ? 'bg-green-500' : 'bg-red-500'}`}
+            title={!online ? t('offline') : health && allReady(health) ? t('online') : t('partial')}
+            className={`h-3 w-3 rounded-full ${
+              online == null
+                ? 'bg-slate-300'
+                : !online
+                  ? 'bg-red-500'
+                  : health && allReady(health)
+                    ? 'bg-green-500'
+                    : 'bg-amber-400'
+            }`}
           />
           <div className="ms-auto flex gap-2">
             <button
@@ -289,7 +304,7 @@ export default function App() {
           />
         )}
 
-        {settings && <SettingsDialog onClose={() => setSettings(false)} />}
+        {settings && <SettingsDialog online={online} health={health} onClose={() => setSettings(false)} />}
       </div>
     </LangContext.Provider>
   )
