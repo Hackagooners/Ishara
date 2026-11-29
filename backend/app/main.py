@@ -11,41 +11,26 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 
 from . import llm, tts
 from .config import Settings
+from .schemas import (
+    ErrorResponse,
+    FrenchRequest,
+    FrenchResponse,
+    HealthResponse,
+    SpeakRequest,
+    TranscribeResponse,
+    TranslateRequest,
+    TranslateResponse,
+)
 from .stt import STT
 
 logging.basicConfig(level=logging.INFO, format="[%(name)s] %(message)s")
 # Every outgoing request (health polls, model downloads) would otherwise be logged.
 for noisy in ("httpx", "httpx2", "huggingface_hub"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
-
-
-class Sign(BaseModel):
-    gloss: str = Field(pattern=r"^[A-Z0-9_]{1,32}$")
-    ar: str = Field(min_length=1, max_length=48)
-    fr: str = Field(min_length=1, max_length=48)
-
-
-class TranslateRequest(BaseModel):
-    signs: list[Sign] = Field(min_length=1, max_length=32)
-
-
-class SpeakRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=400)
-
-
-class FrenchRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=600)
-
-
-class TranslateResponse(BaseModel):
-    darija: str
-    french: str
-    source: str  # "llm" | "fallback"
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:
@@ -72,7 +57,12 @@ def create_app(
         if client is None:
             await app.state.client.aclose()
 
-    app = FastAPI(title="Ishara API", lifespan=lifespan)
+    app = FastAPI(
+        title="Ishara API",
+        description="Moroccan Sign Language ↔ Darija: sentences, voice and transcription.",
+        version="0.3",
+        lifespan=lifespan,
+    )
     app.state.settings = settings
     app.add_middleware(
         CORSMiddleware,
@@ -91,8 +81,12 @@ def create_app(
     async def on_http(_: Request, exc: HTTPException):
         return error(exc.status_code, "HTTP_ERROR", str(exc.detail))
 
-    @app.get("/api/health")
+    def errors(*codes: int) -> dict:
+        return {c: {"model": ErrorResponse} for c in codes}
+
+    @app.get("/api/health", response_model=HealthResponse)
     async def health(request: Request):
+        """Which parts of the server are ready."""
         return {
             "status": "ok",
             "llm": settings.has_llm,
@@ -100,18 +94,24 @@ def create_app(
             "stt": stt.ready,
         }
 
-    @app.post("/api/translate", response_model=TranslateResponse)
+    @app.post("/api/translate", response_model=TranslateResponse, responses=errors(400))
     async def translate(body: TranslateRequest, request: Request):
+        """Ordered signs → one natural Darija sentence and its French. Never fails on the model."""
         signs = [s.model_dump() for s in body.signs]
         return await llm.compose(signs, settings, request.app.state.client)
 
-    @app.post("/api/french")
+    @app.post("/api/french", response_model=FrenchResponse, responses=errors(400))
     async def french(body: FrenchRequest, request: Request):
         """French for a Darija transcript, so the signer can read the answer in either script."""
         return {"french": await llm.to_french(body.text.strip(), settings, request.app.state.client)}
 
-    @app.post("/api/speak", responses={200: {"content": {"audio/wav": {}}}})
+    @app.post(
+        "/api/speak",
+        response_class=Response,
+        responses={200: {"content": {"audio/wav": {}}}, **errors(400, 503)},
+    )
     async def speak(body: SpeakRequest, request: Request):
+        """Darija text → speech (one WAV), from the Golha server."""
         try:
             audio = await tts.synthesize(body.text.strip(), settings, request.app.state.client)
         except tts.TTSError as exc:
@@ -119,10 +119,11 @@ def create_app(
             return error(503, "TTS_UNAVAILABLE", "Speech synthesis is not available.")
         return Response(audio, media_type="audio/wav")
 
-    @app.post("/api/transcribe")
+    @app.post("/api/transcribe", response_model=TranscribeResponse, responses=errors(400, 413, 422, 503))
     async def transcribe(
         audio: Annotated[UploadFile, File()], language: Annotated[str | None, Form()] = None
     ):
+        """Speech (any format ffmpeg reads, ≤ 10 MB) → Darija text."""
         if not stt.ready:
             return error(503, "STT_UNAVAILABLE", "Speech recognition is not available.")
         data = await audio.read(MAX_AUDIO_BYTES + 1)

@@ -94,8 +94,10 @@ as JSON or bundled with the app as `public/model.json`.
 
 ## Server
 
-`backend/app/main.py`, FastAPI. All responses are JSON except `/api/speak`. All
-errors use one envelope: `{"error": {"code", "message"}}`.
+`backend/app/main.py`, FastAPI; request and response bodies are typed in
+`backend/app/schemas.py`, and the interactive OpenAPI docs are served at `/docs`. All
+responses are JSON except `/api/speak`. All errors use one envelope:
+`{"error": {"code", "message"}}`.
 
 | Endpoint | In | Out |
 | --- | --- | --- |
@@ -168,7 +170,7 @@ to the server over HTTP on the private network.
 
 ## Testing and CI
 
-- `backend/tests`: 24 tests (pytest) for validation, the DeepSeek client and its
+- `backend/tests`: 25 tests (pytest) for validation, the DeepSeek client and its
   fallbacks, WAV merging, TTS and STT endpoints, with mocked upstreams.
 - `frontend/src/lib/*.test.ts`: 16 tests (vitest) for feature invariance (position, size,
   mirrored hands), the classifier (nearest sign, rejection), the hold-to-confirm state
