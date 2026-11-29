@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useT } from '../lib/i18n'
+import { shareFile } from '../lib/shareFile'
 import { exportModel, type Model, parseModel } from '../lib/store'
 
 type Props = {
@@ -26,19 +27,10 @@ export function TeachPanel({ model, setModel, selected, setSelected, phase, onRe
     setSelected(gloss)
   }
 
-  const download = async () => {
-    const blob = new Blob([exportModel(model)], { type: 'application/json' })
-    const f = new File([blob], 'model.json', { type: 'application/json' })
-    if (navigator.canShare?.({ files: [f] })) {
-      await navigator.share({ files: [f] }).catch(() => {})
-      return
-    }
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = 'model.json'
-    a.click()
-    URL.revokeObjectURL(a.href)
-  }
+  const download = () =>
+    shareFile('model.json', exportModel(model)).catch((e) => {
+      if (!(e instanceof Error && e.name === 'AbortError')) alert(String(e))
+    })
 
   const upload = async (f: File | undefined) => {
     if (!f) return
