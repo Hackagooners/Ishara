@@ -1,0 +1,35 @@
+import type { SignDef } from './vocab'
+
+const KEY = 'ishara.api'
+
+/** Server address: saved in settings, else build-time VITE_API_URL, else same origin. */
+export function apiBase(): string {
+  return (localStorage.getItem(KEY) ?? import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+}
+
+export function setApiBase(url: string) {
+  if (url.trim()) localStorage.setItem(KEY, url.trim())
+  else localStorage.removeItem(KEY)
+}
+
+async function call<T>(path: string, init?: RequestInit, timeoutMs = 30000): Promise<T> {
+  const res = await fetch(apiBase() + path, { ...init, signal: AbortSignal.timeout(timeoutMs) })
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new Error(body?.error?.message ?? `HTTP ${res.status}`)
+  }
+  return res.json() as Promise<T>
+}
+
+export type Health = { status: string; llm: boolean }
+
+export const getHealth = () => call<Health>('/api/health', undefined, 4000)
+
+export type Translation = { darija: string; french: string; source: 'llm' | 'fallback' }
+
+export const translate = (signs: SignDef[]) =>
+  call<Translation>('/api/translate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ signs }),
+  })
