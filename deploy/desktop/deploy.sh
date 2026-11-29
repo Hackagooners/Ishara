@@ -11,5 +11,7 @@ git archive --format=tar HEAD | ssh "$HOST" "tar -x -C '$DIR'"
 if [ -n "${DEEPSEEK_API_KEY:-}" ]; then
     printf 'DEEPSEEK_API_KEY=%s\n' "$DEEPSEEK_API_KEY" | ssh "$HOST" "umask 077 && cat > '$DIR/.env'"
 fi
-ssh "$HOST" "cd '$DIR' && docker compose -f docker-compose.yml -f deploy/desktop/compose.yml up -d --build app"
+# A plain `docker compose ...` in $DIR then always includes the desktop overrides.
+ssh "$HOST" "cd '$DIR' && touch .env && chmod 600 .env && (grep -q '^COMPOSE_FILE=' .env || echo 'COMPOSE_FILE=docker-compose.yml:deploy/desktop/compose.yml' >> .env)"
+ssh "$HOST" "cd '$DIR' && docker compose up -d --build"
 echo "deployed $(git rev-parse --short HEAD) to $HOST:$DIR"
