@@ -4,11 +4,12 @@ import { apiBase } from './api'
 
 let current: HTMLAudioElement | null = null
 
-/** Darija speech from the server (Golha). Returns an object URL for the WAV. */
+/** Darija speech from the server (Golha). Returns an object URL for the audio (Opus or WAV). */
 export async function synthesize(text: string): Promise<string> {
   const res = await fetch(apiBase() + '/api/speak', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    // Opus is ~10× smaller than WAV, which matters over a relayed or mobile connection.
+    headers: { 'Content-Type': 'application/json', Accept: 'audio/webm, audio/wav;q=0.5' },
     body: JSON.stringify({ text }),
     signal: AbortSignal.timeout(45000),
   })

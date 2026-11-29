@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from . import llm, tts
+from .audio import wav_to_opus
 from .config import Settings
 from .schemas import (
     ErrorResponse,
@@ -108,15 +109,20 @@ def create_app(
     @app.post(
         "/api/speak",
         response_class=Response,
-        responses={200: {"content": {"audio/wav": {}}}, **errors(400, 503)},
+        responses={200: {"content": {"audio/wav": {}, "audio/webm": {}}}, **errors(400, 503)},
     )
     async def speak(body: SpeakRequest, request: Request):
-        """Darija text → speech (one WAV), from the Golha server."""
+        """Darija text → speech from the Golha server: Opus/WebM if the client accepts
+        `audio/webm` (about 10× smaller over a slow link), otherwise one WAV."""
         try:
             audio = await tts.synthesize(body.text.strip(), settings, request.app.state.client)
         except tts.TTSError as exc:
             logging.getLogger("ishara.tts").warning("tts failed: %s", exc)
             return error(503, "TTS_UNAVAILABLE", "Speech synthesis is not available.")
+        if "audio/webm" in request.headers.get("accept", ""):
+            opus = await asyncio.to_thread(wav_to_opus, audio)
+            if opus:
+                return Response(opus, media_type="audio/webm")
         return Response(audio, media_type="audio/wav")
 
     @app.post("/api/transcribe", response_model=TranscribeResponse, responses=errors(400, 413, 422, 503))

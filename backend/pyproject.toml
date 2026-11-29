@@ -7,11 +7,13 @@ dependencies = [
     "uvicorn[standard]>=0.32",
     "httpx>=0.27",
     "python-multipart>=0.0.12",
+    # Audio decoding for speech recognition and Opus encoding of the voice; <16 for faster-whisper 1.2.
+    "av>=12,<16",
 ]
 
 [project.optional-dependencies]
 # Speech-to-text runs on the GPU host; CI and laptops can skip it.
-stt = ["faster-whisper>=1.1", "av>=12,<16"]
+stt = ["faster-whisper>=1.1"]
 # CUDA 12 / cuDNN 9 runtime for faster-whisper on NVIDIA GPUs (Docker image).
 gpu = [
     "nvidia-cublas-cu12; sys_platform == 'linux'",
