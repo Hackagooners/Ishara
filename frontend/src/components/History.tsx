@@ -1,8 +1,15 @@
 import { useT } from '../lib/i18n'
 
-export type Message = { id: number; who: 'signer' | 'speaker'; darija: string; french?: string }
+export type Message = {
+  id: number
+  who: 'signer' | 'speaker'
+  darija: string
+  french?: string
+  audio?: string
+  speaking?: boolean
+}
 
-export function History({ messages }: { messages: Message[] }) {
+export function History({ messages, onReplay }: { messages: Message[]; onReplay: (m: Message) => void }) {
   const t = useT()
   return (
     <section>
@@ -16,7 +23,19 @@ export function History({ messages }: { messages: Message[] }) {
               m.who === 'signer' ? 'self-end bg-sky-100' : 'self-start bg-amber-100'
             }`}
           >
-            <div className="text-xs text-slate-500">{t(m.who)}</div>
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              {t(m.who)}
+              {m.who === 'signer' && (
+                <button
+                  onClick={() => onReplay(m)}
+                  disabled={m.speaking}
+                  aria-label={t('replay')}
+                  className="ms-auto rounded bg-white/70 px-2 py-0.5 text-base disabled:opacity-40"
+                >
+                  {m.speaking ? '…' : '🔊'}
+                </button>
+              )}
+            </div>
             <div dir="rtl" className="text-xl leading-snug">
               {m.darija}
             </div>

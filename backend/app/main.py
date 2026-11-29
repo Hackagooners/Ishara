@@ -1,4 +1,4 @@
-"""Ishara API: signs → Darija text."""
+"""Ishara API: signs → Darija text → speech."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -7,12 +7,12 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 
-from . import llm
+from . import llm, tts
 from .config import Settings
 
 logging.basicConfig(level=logging.INFO, format="[%(name)s] %(message)s")
@@ -26,6 +26,10 @@ class Sign(BaseModel):
 
 class TranslateRequest(BaseModel):
     signs: list[Sign] = Field(min_length=1, max_length=32)
+
+
+class SpeakRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=400)
 
 
 class TranslateResponse(BaseModel):
@@ -68,13 +72,26 @@ def create_app(settings: Settings | None = None, client: httpx.AsyncClient | Non
         return error(exc.status_code, "HTTP_ERROR", str(exc.detail))
 
     @app.get("/api/health")
-    async def health():
-        return {"status": "ok", "llm": settings.has_llm}
+    async def health(request: Request):
+        return {
+            "status": "ok",
+            "llm": settings.has_llm,
+            "tts": await tts.is_ready(settings, request.app.state.client),
+        }
 
     @app.post("/api/translate", response_model=TranslateResponse)
     async def translate(body: TranslateRequest, request: Request):
         signs = [s.model_dump() for s in body.signs]
         return await llm.compose(signs, settings, request.app.state.client)
+
+    @app.post("/api/speak", responses={200: {"content": {"audio/wav": {}}}})
+    async def speak(body: SpeakRequest, request: Request):
+        try:
+            audio = await tts.synthesize(body.text.strip(), settings, request.app.state.client)
+        except tts.TTSError as exc:
+            logging.getLogger("ishara.tts").warning("tts failed: %s", exc)
+            return error(503, "TTS_UNAVAILABLE", "Speech synthesis is not available.")
+        return Response(audio, media_type="audio/wav")
 
     if settings.static_dir and settings.static_dir.is_dir():
         app.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="web")

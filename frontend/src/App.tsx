@@ -8,6 +8,7 @@ import { getHealth, translate } from './lib/api'
 import { classify } from './lib/classifier'
 import { Dwell } from './lib/dwell'
 import { toFeatures } from './lib/features'
+import { play, speakOnDevice, synthesize } from './lib/speech'
 import { LangContext, type Lang, STRINGS } from './lib/i18n'
 import { emptyModel, loadModel, type Model, saveModel } from './lib/store'
 import type { SignDef } from './lib/vocab'
@@ -126,14 +127,33 @@ export default function App() {
     }, COUNTDOWN_MS)
   }
 
+  const voice = async (id: number, text: string) => {
+    setMessages((m) => m.map((x) => (x.id === id ? { ...x, speaking: true } : x)))
+    try {
+      const audio = await synthesize(text)
+      setMessages((m) => m.map((x) => (x.id === id ? { ...x, audio, speaking: false } : x)))
+      await play(audio)
+    } catch {
+      setMessages((m) => m.map((x) => (x.id === id ? { ...x, speaking: false } : x)))
+      speakOnDevice(text)
+    }
+  }
+
+  const replay = (m: Message) => {
+    if (m.audio) play(m.audio).catch(() => speakOnDevice(m.darija))
+    else voice(m.id, m.darija)
+  }
+
   const say = async () => {
     if (glosses.length === 0) return
     setBusy(true)
     try {
       const r = await translate(glosses)
-      setMessages((m) => [{ id: nextId++, who: 'signer', darija: r.darija, french: r.french }, ...m])
+      const id = nextId++
+      setMessages((m) => [{ id, who: 'signer', darija: r.darija, french: r.french }, ...m])
       setGlosses([])
       dwell.current.reset()
+      voice(id, r.darija)
     } catch (e) {
       alert(`${t('translateError')}: ${e instanceof Error ? e.message : e}`)
     } finally {
@@ -238,7 +258,7 @@ export default function App() {
               </div>
             )}
 
-            <History messages={messages} />
+            <History messages={messages} onReplay={replay} />
           </>
         ) : (
           <TeachPanel
