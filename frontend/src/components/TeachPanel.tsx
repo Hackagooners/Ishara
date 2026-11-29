@@ -92,7 +92,7 @@ export function TeachPanel({ model, setModel, selected, setSelected, phase, onRe
             }`}
           >
             <div className="text-sm font-semibold">{s.gloss}</div>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-600">
               {s.ar} · {s.fr}
             </div>
             <div className={`text-xs ${counts.get(s.gloss) ? 'text-green-700' : 'text-red-600'}`}>

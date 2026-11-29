@@ -103,5 +103,10 @@ jobs:
           EXPECT='chips: ["السلام bonjour"]' node drive.mjs inputs/thumb_up.y4m recognize
           EXPECT='chips: ["شكرا merci"]' node drive.mjs inputs/victory.y4m recognize
           EXPECT='شكرا | merci' node drive.mjs inputs/victory.y4m say
+      - name: Accessibility audit (axe-core, WCAG 2.1 AA)
+        working-directory: e2e
+        run: |
+          export CHROME=$(command -v google-chrome || command -v google-chrome-stable)
+          FAIL_ON=minor,moderate,serious,critical node a11y.mjs
       - if: failure()
         run: cat api.log || true
