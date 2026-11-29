@@ -8,10 +8,12 @@ type Props = {
   health: Health | null
   textScale: TextScale
   setTextScale: (s: TextScale) => void
+  speakEach: boolean
+  setSpeakEach: (on: boolean) => void
   onClose: () => void
 }
 
-export function SettingsDialog({ online, health, textScale, setTextScale, onClose }: Props) {
+export function SettingsDialog({ online, health, textScale, setTextScale, speakEach, setSpeakEach, onClose }: Props) {
   const t = useT()
   const [url, setUrl] = useState(apiBase())
 
@@ -57,6 +59,19 @@ export function SettingsDialog({ online, health, textScale, setTextScale, onClos
             ))}
           </div>
         </div>
+
+        <label className="mt-4 flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={speakEach}
+            onChange={(e) => setSpeakEach(e.target.checked)}
+            className="mt-1 h-5 w-5 accent-sky-700"
+          />
+          <span>
+            <span className="block text-sm font-medium">{t('speakEach')}</span>
+            <span className="block text-xs text-slate-600">{t('speakEachHint')}</span>
+          </span>
+        </label>
 
         <ul className="mt-4 space-y-1 rounded-lg bg-slate-50 p-3 text-sm">
           {(
