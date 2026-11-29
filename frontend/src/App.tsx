@@ -5,7 +5,7 @@ import { ListenButton } from './components/ListenButton'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TeachPanel } from './components/TeachPanel'
 import type { HandFrame } from './hooks/useHandTracker'
-import { getHealth, translate } from './lib/api'
+import { getHealth, needsServer, translate } from './lib/api'
 import { classify } from './lib/classifier'
 import { Dwell } from './lib/dwell'
 import { toFeatures } from './lib/features'
@@ -34,7 +34,7 @@ export default function App() {
   const [overlay, setOverlay] = useState<Overlay>({ label: '', progress: 0, tone: 'idle' })
   const [busy, setBusy] = useState(false)
   const [picker, setPicker] = useState(false)
-  const [settings, setSettings] = useState(false)
+  const [settings, setSettings] = useState(needsServer)
   const [online, setOnline] = useState<boolean | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>('idle')

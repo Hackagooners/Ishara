@@ -1,3 +1,5 @@
+import { TextToSpeech } from '@capacitor-community/text-to-speech'
+import { Capacitor } from '@capacitor/core'
 import { apiBase } from './api'
 
 let current: HTMLAudioElement | null = null
@@ -22,6 +24,12 @@ export function play(url: string): Promise<void> {
 
 /** Last resort when the server has no voice: the device's own text-to-speech. */
 export function speakOnDevice(text: string, lang = 'ar-MA'): boolean {
+  if (Capacitor.isNativePlatform()) {
+    TextToSpeech.speak({ text, lang })
+      .catch(() => TextToSpeech.speak({ text, lang: 'ar' }))
+      .catch((e) => console.warn('device tts failed', e))
+    return true
+  }
   if (!('speechSynthesis' in window)) return false
   const u = new SpeechSynthesisUtterance(text)
   u.lang = lang
