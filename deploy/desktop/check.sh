@@ -24,13 +24,13 @@ t=$(curl -s -m 30 -o "$TMP/tr.json" -w '%{time_total}' -XPOST "$URL/api/translat
 if grep -q '"source":"llm"' "$TMP/tr.json" 2>/dev/null; then ok "signs -> sentence" "$(ms "$t") ms  $(cat "$TMP/tr.json")"
 else ko "signs -> sentence" "$(cat "$TMP/tr.json" 2>/dev/null)"; fi
 
-t=$(curl -s -m 60 -o "$TMP/s.wav" -w '%{time_total}' -XPOST "$URL/api/speak" -H 'content-type: application/json' \
+t=$(curl -s -m 60 -o "$TMP/s.wav" -w '%{time_total}' -XPOST "$URL/api/speak" -H 'content-type: application/json' -H 'Accept: audio/webm' \
   -d '{"text":"واخا، غادي نعطيك الدوا دابا."}')
 size=$(wc -c < "$TMP/s.wav" 2>/dev/null || echo 0)
-if [ "$size" -gt 10000 ]; then ok "sentence -> voice" "$(ms "$t") ms  ${size} bytes of WAV"
+if [ "$size" -gt 2000 ]; then ok "sentence -> voice" "$(ms "$t") ms  ${size} bytes ($(head -c 4 "$TMP/s.wav" | od -An -tx1 | tr -d ' ' | sed 's/1a45dfa3/opus/; s/52494646/wav/'))"
 else ko "sentence -> voice" "$(head -c 200 "$TMP/s.wav" 2>/dev/null)"; fi
 
-if [ "$size" -gt 10000 ]; then
+if [ "$size" -gt 2000 ]; then
   t=$(curl -s -m 60 -o "$TMP/st.json" -w '%{time_total}' -XPOST "$URL/api/transcribe" -F audio=@"$TMP/s.wav" -F language=ar)
   if grep -q '"text":"[^"]' "$TMP/st.json" 2>/dev/null; then ok "voice -> text" "$(ms "$t") ms  $(cat "$TMP/st.json")"
   else ko "voice -> text" "$(cat "$TMP/st.json" 2>/dev/null)"; fi
