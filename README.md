@@ -20,6 +20,8 @@ person who speaks Darija talk to each other through one phone.
  └───────────────────────────┘                └──────────────────────────────────────────┘
 ```
 
+How it is built and why: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Hand tracking and sign recognition run on the phone. Only sign names, text and
 the mic recording go to the server; no camera image ever leaves the phone.
 

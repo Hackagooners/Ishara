@@ -3,60 +3,37 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ishara — 5-minute presentation with live demo</title>
+<title>Ishara — 5-minute final pitch</title>
 <link rel="stylesheet" href="deck.css" />
 </head>
 <body>
 <div class="deck">
 
-  <!-- 1 · 0:00–0:15 -->
-  <section class="slide cover">
-    <div class="kicker">Finalist presentation</div>
-    <div class="row center" style="gap:0">
-      <h1>Ishara</h1><span class="ar-title">إشارة</span>
-    </div>
-    <p class="lead">Sign language in, spoken Darija out.<br />One phone between a deaf signer and a hearing speaker.</p>
-    <div class="team">Team bits</div>
+  <!-- 1 · 0:00–0:10 -->
+  <section class="slide dark cover" data-leaf="big" data-footer="none">
+    <h1>Ishara<span class="ar">إشارة</span></h1>
+    <div class="tagline">Sign language in, spoken Darija out.<br />One phone between a deaf signer and a hearing speaker.</div>
+    <div class="meta">Team bits · Final pitch</div>
+    <div class="rule">neoCedrus Hackathon 2026 · Tech for Inclusivity</div>
     <aside class="notes">Thank you for selecting us. Today we will not describe Ishara, we will show it.</aside>
   </section>
 
-  <!-- 2 · 0:15–0:45 -->
-  <section class="slide">
-    <div class="kicker">A scene</div>
-    <h2>A deaf woman walks into a pharmacy.</h2>
-    <div class="cards three">
-      <div class="card"><h3>She signs</h3><p>"I am sick, I need a doctor." The pharmacist does not know sign language.</p></div>
-      <div class="card"><h3>He answers</h3><p>in Darija, out loud. She cannot hear him and he does not write it down.</p></div>
-      <div class="card"><h3>Today</h3><p>Gestures, a scrap of paper, or waiting for a relative to come and translate.</p></div>
+  <!-- 2 · 0:10–0:35 -->
+  <section class="slide" data-leaf="corner">
+    <h2>Who is left out?</h2>
+    <div class="sub">A deaf woman signs at a pharmacy that she is sick. The pharmacist does not sign, and his spoken Darija answer never reaches her.</div>
+    <div class="stats" style="margin-top:90px">
+      <div><div class="big-n">~200&#8239;000</div><p>Moroccans live with some degree of deafness.</p></div>
+      <div><div class="big-n">Few</div><p>qualified LSM interpreters; LSM is only sporadic in media, schools and administrations.</p></div>
+      <div><div class="big-n">No</div><p>standard spelling for Darija: written notes are slow and leave many out.</p></div>
     </div>
-    <p style="margin-top:56px" class="lead">This happens at every counter: pharmacy, doctor, bank, police, administration.</p>
-    <aside class="notes">
-      Picture a deaf woman at a pharmacy. She signs that she is sick and needs a doctor. The pharmacist does not know sign language,
-      and when he answers in Darija she cannot hear him. Today the conversation ends with gestures and a scrap of paper,
-      or with waiting for a relative. And this happens at every counter.
-    </aside>
+    <div class="src">Sources: Le Matin, 3rd International Deaf Forum of Morocco (2012); Afrik.com and Infomédiaire on the interpreter shortage and LSM's sporadic use; USAID MITTA factsheet (2023).</div>
+    <aside class="notes">Picture a deaf woman at a pharmacy. She signs that she is sick; the pharmacist does not sign, and his Darija answer never reaches her. Two hundred thousand Moroccans live with some degree of deafness, interpreters are rare, and Darija has no standard spelling, so even writing notes fails.</aside>
   </section>
 
-  <!-- 3 · 0:45–1:05 -->
-  <section class="slide">
-    <div class="kicker">The problem</div>
-    <h2>The gap is large, and interpreters are rare.</h2>
-    <div class="cards three">
-      <div class="card"><div class="stat">~200&#8239;000</div><p>Moroccans live with some degree of deafness.</p></div>
-      <div class="card"><div class="stat amber">Few</div><p>qualified LSM interpreters; LSM is only sporadic in media, schools and administrations.</p></div>
-      <div class="card"><div class="stat">Darija</div><p>has no standard spelling: written notes are slow and do not work for everyone.</p></div>
-    </div>
-    <div class="src">Sources: Le Matin, 3rd International Deaf Forum of Morocco (2012); Afrik.com and Infomédiaire on the interpreter shortage and LSM's sporadic use; USAID MITTA factsheet (2023) on access to inclusive education.</div>
-    <aside class="notes">
-      Around two hundred thousand Moroccans live with some degree of deafness. Qualified interpreters are rare and sign language is only
-      sporadically present in media, schools and administrations. And Darija has no standard spelling, so writing notes is slow and excludes many.
-    </aside>
-  </section>
-
-  <!-- 4 · 1:05–1:25 -->
-  <section class="slide">
-    <div class="kicker">Ishara</div>
-    <div class="row grow center" style="gap:120px; margin-top:-30px">
+  <!-- 3 · 0:35–0:55 -->
+  <section class="slide" data-leaf="corner">
+    <div class="row" style="margin-top:-40px">
       <div class="phone"><div class="screen">
         <div class="bar">Ishara <span class="dot"></span></div>
         <div class="cam">
@@ -68,127 +45,113 @@
         <div class="bubble them"><div class="who">Speaker</div><div class="ar">الطبيب كاين فالطابق الأول.</div></div>
         <div class="mic">🎤 Listen</div>
       </div></div>
-      <div class="col" style="gap:60px">
-        <div><h3 class="blue">① Signs → spoken Darija</h3><p>Each sign is recognised on the phone; Ishara builds one natural Darija sentence and says it.</p></div>
-        <div><h3 style="color:var(--amber)">② Speech → text to read</h3><p>The hearing person taps the mic and talks; the signer reads the answer in large text.</p></div>
+      <div class="col">
+        <h2>What we built</h2>
+        <div class="crit"><div class="n">1</div><div><h3>Signs → spoken Darija</h3><p>Signs are recognised on the phone; Ishara writes one natural Darija sentence, with French, and says it.</p></div></div>
+        <div class="crit"><div class="n">2</div><div><h3>Speech → text to read</h3><p>The hearing person taps the mic and talks; the signer reads the answer in large text.</p></div></div>
       </div>
     </div>
-    <aside class="notes">Ishara puts both sides on one phone: signs become spoken Darija, and spoken Darija becomes text to read. Let us show you.</aside>
+    <aside class="notes">Ishara puts both sides on one phone. Signs become spoken Darija; spoken Darija becomes text to read. Let us show you.</aside>
   </section>
 
-  <!-- 5 · 1:25–2:55 -->
-  <section class="slide">
-    <div class="kicker">Live demo · 90 seconds</div>
-    <h2>Let's have that conversation.</h2>
-    <ol class="demo-steps">
-      <li>The signer signs <span class="ar" style="display:inline;font-size:36px;color:var(--ink)">أنا · مريض · بغيت · الطبيب</span>
-        <span>Each sign is held until the bar fills, then added. Tap <strong>Dire</strong>: the phone says the sentence in Darija.</span></li>
-      <li>The "pharmacist" taps 🎤 and answers in Darija
+  <!-- 4 · 0:55–2:15 -->
+  <section class="slide dark" data-leaf="low">
+    <h2>Live demo</h2>
+    <ol class="steps">
+      <li>The signer signs <span class="ar" style="display:inline;font-size:35px;color:var(--lime);font-weight:600">أنا · مريض · بغيت · الطبيب</span>
+        <span>Each sign is held until the bar fills. Tap Dire: the phone says the sentence in Darija and shows the French.</span></li>
+      <li>The pharmacist taps the mic and answers in Darija
         <span>The answer appears in large text for the signer to read.</span></li>
       <li>We teach the app a new sign, live, in 3 seconds
-        <span>Apprendre les signes → pick a sign → Enregistrer → it is recognised straight away.</span></li>
+        <span>Apprendre les signes → pick a sign → Enregistrer → recognised straight away.</span></li>
     </ol>
-    <div class="callout">If the room is too dark or a sign is missed, we add it with <strong>Choisir un signe</strong>; the rest of the flow is identical.</div>
-    <aside class="notes">
-      Demo. Signer: sign ANA, MRID, BGHIT, TBIB, then tap Dire; the phone speaks. Pharmacist: tap the mic and say
-      "الطبيب كاين فالطابق الأول", tap again; the answer appears. If time allows: teach a new sign live.
-      Backup: if recognition misses, use the sign picker; if the server voice is slow, the phone's own voice speaks.
-    </aside>
+    <div class="callout">If a sign is missed, we add it with <strong>Choisir un signe</strong>; if the server voice is slow, the phone's own voice speaks. Recorded run as a last resort.</div>
+    <aside class="notes">Signer: ANA, MRID, BGHIT, TBIB, then Dire. Pharmacist: tap the mic, say "الطبيب كاين فالطابق الأول", tap again. If time allows, teach a new sign live. Backups: sign picker, phone voice, recorded video.</aside>
   </section>
 
-  <!-- 6 · 2:55–3:30 -->
-  <section class="slide">
-    <div class="kicker">How it works</div>
-    <h2>What you just saw.</h2>
+  <!-- 5 · 2:15–2:45 -->
+  <section class="slide" data-leaf="corner">
+    <h2>Design and architecture</h2>
+    <div class="sub">What you just saw, end to end.</div>
     <div class="flow">
-      <div class="step"><span class="tag phone-t">Phone</span><h3>Hand tracking</h3><p>MediaPipe Hands: 21 points per frame, on the device. No image is uploaded.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><span class="tag phone-t">Phone</span><h3>Sign recognition</h3><p>Pose normalised for position, size and hand; nearest neighbours over the signer's own recordings; hold to confirm.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><span class="tag cloud-t">DeepSeek</span><h3>Sentence</h3><p>Sign order → natural Darija in Arabic script + French. Checked, with a fallback.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><span class="tag gpu-t">RTX 3060</span><h3>Voice &amp; ears</h3><p>Golha Darija TTS. Darija-tuned Whisper for the answer.</p></div>
+      <div class="card"><span class="tag">Phone</span><h3>Hand tracking</h3><p>MediaPipe Hands: 21 points per frame, on the device, offline. No image is uploaded.</p></div>
+      <div class="arrow"><svg viewBox="0 0 10 10"><path d="M0 3.5h5V1l5 4-5 4V6.5H0z"/></svg></div>
+      <div class="card"><span class="tag">Phone</span><h3>Sign recognition</h3><p>k-nearest neighbours over the signer's own recordings, hold to confirm.</p></div>
+      <div class="arrow"><svg viewBox="0 0 10 10"><path d="M0 3.5h5V1l5 4-5 4V6.5H0z"/></svg></div>
+      <div class="card"><span class="tag l">DeepSeek</span><h3>Sentence</h3><p>Sign order → natural Darija (Arabic script) + French, validated, with a fallback.</p></div>
+      <div class="arrow"><svg viewBox="0 0 10 10"><path d="M0 3.5h5V1l5 4-5 4V6.5H0z"/></svg></div>
+      <div class="card"><span class="tag s">Our RTX 3060</span><h3>Voice and ears</h3><p>Golha Darija TTS and a Darija-tuned Whisper, open models.</p></div>
     </div>
-    <p class="mt">The phone talks to our server through a private network; the server runs on one consumer gaming GPU.</p>
-    <aside class="notes">
-      Hand tracking runs on the phone, so only sign names, text and the short voice clip ever leave it. Recognition normalises the hand
-      pose and compares it with the signer's own recordings. A language model turns the sign order into natural Darija with a French
-      translation; its output is checked, and if anything fails we fall back to the plain meanings. Darija voice and Darija speech
-      recognition are open models running on one RTX 3060.
-    </aside>
+    <p style="margin-top:48px">React + Capacitor app · FastAPI server · docker compose · private network (Tailscale) · every part degrades instead of failing.</p>
+    <aside class="notes">Hand tracking runs on the phone, so only sign names, text and a short voice clip leave it. Recognition compares the pose with the signer's own recordings. DeepSeek turns the sign order into natural Darija with French; its output is validated and falls back to the plain meanings. Darija voice and Darija speech recognition are open models on our RTX 3060. The whole stack is a React app wrapped for Android, a FastAPI server and docker compose.</aside>
   </section>
 
-  <!-- 7 · 3:30–4:00 -->
-  <section class="slide">
-    <div class="kicker">Design choices</div>
-    <h2>Why it works with so little data.</h2>
-    <div class="cards two">
-      <div class="card"><h3>Private</h3><p>The camera stream never leaves the phone. Nothing is stored on the server.</p></div>
-      <div class="card"><h3>Personal</h3><p>No dataset to wait for: the signer teaches a sign in 3 seconds, with their own hands and variant.</p></div>
-      <div class="card"><h3>Grammar handled for you</h3><p>Sign language is not word-for-word Darija. The language model adds the small words that make it natural.</p></div>
-      <div class="card"><h3>Darija first</h3><p>A Darija voice and a Darija-tuned speech recogniser, not a generic Arabic one.</p></div>
+  <!-- 6 · 2:45–3:15 -->
+  <section class="slide dark" data-leaf="low">
+    <h2>Recognition without a dataset</h2>
+    <div class="sub">There is no public LSM dataset, so Ishara learns from the signer, in seconds.</div>
+    <div class="grid g3">
+      <div class="card"><div class="n">1</div><h3>Normalise</h3><p>A 70-value pose that ignores where the hand is, its size, and left or right.</p></div>
+      <div class="card"><div class="n">2</div><h3>Match</h3><p>Weighted nearest neighbours over 3-second recordings; unknown poses are rejected.</p></div>
+      <div class="card"><div class="n">3</div><h3>Confirm</h3><p>Hold 0.7 s to add a sign; it is locked until the hand moves on, so nothing repeats.</p></div>
     </div>
-    <aside class="notes">
-      Four choices make this work today. Privacy: no video leaves the phone. Personal recognition: there is no large LSM dataset, so
-      the signer teaches signs in seconds. Grammar: sign language is not word-for-word Darija, so a language model writes the sentence.
-      And Darija first: a real Darija voice and a Darija-tuned recogniser.
-    </aside>
+    <p style="margin-top:44px" class="note">Today: static hand shapes, one hand. Next: sequence models over landmark streams for signs in motion.</p>
+    <aside class="notes">This is our main technical idea. There is no public Moroccan Sign Language dataset, so we do not train a model: the pose is normalised into seventy numbers that ignore position, size and handedness, and matched against the signer's own three-second recordings. A sign must be held for 0.7 seconds and is locked until the hand moves on. The honest limit: static hand shapes today; signs in motion need sequence models, which is our next step.</aside>
   </section>
 
-  <!-- 8 · 4:00–4:20 -->
-  <section class="slide">
-    <div class="kicker">Measured</div>
-    <h2>Fast enough for a real conversation.</h2>
-    <table class="metrics">
-      <tr><td>Signs → Darija + French sentence</td><td>1.0 s</td></tr>
-      <tr><td>Sentence → Darija voice</td><td>0.9 s</td></tr>
-      <tr><td>Darija speech → text</td><td>0.6 s</td></tr>
-      <tr><td>GPU memory, voice + speech recognition</td><td>10 / 12 GB</td></tr>
-      <tr><td>Android app</td><td>20 MB</td></tr>
-    </table>
-    <p class="small" style="margin-top:28px">Median of 3 runs on our RTX 3060 server; holding each sign to confirm it adds 0.7 s per sign.</p>
-    <aside class="notes">
-      Measured on our server: about a second to build the sentence, under a second to speak it, about half a second to transcribe the answer.
-      Everything fits on one twelve-gigabyte gaming card, and the app is twenty megabytes.
-    </aside>
-  </section>
-
-  <!-- 9 · 4:20–4:45 -->
-  <section class="slide">
-    <div class="kicker">Honest limits, clear next steps</div>
-    <h2>Where we go from here.</h2>
-    <div class="row mt" style="gap:80px">
-      <div class="grow">
-        <h3>Today</h3>
-        <ul class="clean amber">
-          <li>Static hand shapes, one hand</li>
-          <li>Each signer teaches their signs</li>
-          <li>Needs our server for voice and listening</li>
-        </ul>
+  <!-- 7 · 3:15–3:45 -->
+  <section class="slide" data-leaf="corner">
+    <h2>Engineering</h2>
+    <div class="row" style="gap:90px; margin-top:56px; align-items:flex-start">
+      <div style="flex:1.1">
+        <table class="m">
+          <tr><td>Signs → Darija + French</td><td>1.0 s</td></tr>
+          <tr><td>Sentence → Darija voice</td><td>0.9 s</td></tr>
+          <tr><td>Darija speech → text</td><td>0.6 s</td></tr>
+          <tr><td>GPU memory, both models</td><td>10 / 12 GB</td></tr>
+          <tr><td>Android app</td><td>20 MB</td></tr>
+        </table>
+        <p class="note" style="margin-top:20px">Median of 3 warm runs on the demo server.</p>
       </div>
-      <div class="grow">
-        <h3>Next</h3>
-        <ul class="clean">
-          <li>Signs in motion: sequence models, two hands</li>
-          <li>A shared LSM dataset with deaf associations</li>
-          <li>Smaller models running on the phone</li>
-        </ul>
+      <div class="col" style="flex:1; gap:36px">
+        <div class="crit"><div class="n">30</div><div><h3>Automated tests</h3><p>Validation, fallbacks, audio merging, pose invariance, hold-to-confirm.</p></div></div>
+        <div class="crit"><div class="n">3</div><div><h3>CI jobs on every PR</h3><p>Backend, frontend, and an Android APK build.</p></div></div>
+        <div class="crit"><div class="n">E2E</div><div><h3>Tested like a user</h3><p>Real hand photos as the camera, real Darija speech as the mic.</p></div></div>
       </div>
     </div>
-    <aside class="notes">
-      To be clear about the limits: today we recognise static hand shapes with one hand, each signer teaches their own signs, and voice
-      and listening need our server. Next: sequence models for signs in motion, a shared LSM dataset built with deaf associations,
-      and smaller models on the phone itself.
-    </aside>
+    <aside class="notes">Measured on our server: about a second to build the sentence, under a second to speak it, 0.6 seconds to transcribe. Thirty automated tests, three CI jobs on every pull request including an APK build, and an end-to-end test that drives the app with real hand photos and real Darija speech. The architecture is documented in the repository.</aside>
+  </section>
+
+  <!-- 8 · 3:45–4:15 -->
+  <section class="slide dark" data-leaf="low">
+    <h2>Designed for inclusion</h2>
+    <div class="grid g2" style="margin-top:56px">
+      <div class="card"><h3>Readable by both sides</h3><p>French or Arabic interface with right-to-left layout. Output in Darija and French, answers in large text.</p></div>
+      <div class="card"><h3>Adapts to the signer</h3><p>Teach by example: any regional variant, and hands that differ from the textbook, including limited mobility.</p></div>
+      <div class="card"><h3>Never a dead end</h3><p>Sign picker if the camera struggles; the phone's own voice if the server voice fails.</p></div>
+      <div class="card"><h3>Private</h3><p>No video leaves the phone. The server stores nothing.</p></div>
+    </div>
+    <aside class="notes">Inclusion is in the design, not only the goal. Both sides can read it: French or Arabic interface, Darija and French output. It adapts to the signer, including regional variants and limited hand mobility. There is always a fallback. And no video ever leaves the phone.</aside>
+  </section>
+
+  <!-- 9 · 4:15–4:45 -->
+  <section class="slide lime" data-leaf="big">
+    <h2>Why it will succeed</h2>
+    <div class="col" style="margin-top:60px; gap:40px; max-width:1300px">
+      <div class="crit"><div class="n">1</div><div><h3>Clear users and buyers</h3><p>Free for deaf users. Pharmacies, hospitals and administrations pay for a counter tablet, which is cheaper than an on-call interpreter.</p></div></div>
+      <div class="crit"><div class="n">2</div><div><h3>Low cost to run</h3><p>Open models on one consumer GPU; no per-minute fees.</p></div></div>
+      <div class="crit"><div class="n">3</div><div><h3>A path to scale</h3><p>Pilot with a deaf association and one pharmacy; build a shared LSM dataset together; then signs in motion and on-phone models.</p></div></div>
+    </div>
+    <aside class="notes">Deaf users use it for free; institutions such as pharmacies, hospitals and administrations pay for a tablet at the counter, which costs less than an on-call interpreter. It is cheap to run: open models on one consumer GPU. And the path is clear: a pilot with a deaf association and one pharmacy, a shared LSM dataset built with them, then signs in motion and models on the phone.</aside>
   </section>
 
   <!-- 10 · 4:45–5:00 -->
-  <section class="slide cover">
-    <div class="kicker">Ishara · <span class="ar">إشارة</span></div>
-    <h2 style="color:white">Every counter can understand sign language.</h2>
-    <p class="lead">Pharmacies, hospitals and administrations first.<br />Thank you.</p>
-    <div class="team">Team bits</div>
-    <aside class="notes">Our goal: every counter can understand sign language, starting with pharmacies, hospitals and administrations. Thank you.</aside>
+  <section class="slide dark cover" data-leaf="big" data-footer="none">
+    <h2 style="font-size:96px; max-width:1300px">Every counter can understand sign language.</h2>
+    <div class="tagline">Thank you. Questions are welcome.</div>
+    <div class="meta">github.com/Hackagooners/Ishara · Team bits</div>
+    <div class="rule">neoCedrus Hackathon 2026 · Tech for Inclusivity</div>
+    <aside class="notes">Our goal: every counter can understand sign language. Thank you; we are happy to take your questions.</aside>
   </section>
 
 </div>

@@ -1,69 +1,121 @@
-# Ishara: presentation scripts and demo runbook
+# Ishara: presentation scripts, Q&A and demo runbook
 
-Open a deck in a browser: `pitch-3min.html` or `demo-5min.html`. Use ← → to move
-and **F** for fullscreen. Each slide's speaker text is also in the HTML (`<aside class="notes">`).
-The PDFs are the same slides, for a venue laptop without the repo.
+Rules from the opening ceremony: preliminary round **3 min pitch + 1 min Q&A**, final
+round (5 finalists) **5 min pitch + 2 min Q&A**, order drawn live, all three members
+present. Submission by **Sunday 12:00 PM**: GitHub link + presentation as a **PDF or
+PowerPoint file** (not a link). The jury also reviews the repository's design and architecture.
+
+Open a deck in a browser (`pitch-3min.html`, `demo-5min.html`): ← → to move, **F** for
+fullscreen. The speaker text of each slide is also in the HTML (`<aside class="notes">`).
+The PDFs are the same slides.
+
+## How the slides map to the judging (4 × 25 points)
+
+| Criterion | 3-min slides | 5-min slides |
+| --- | --- | --- |
+| Innovation and theme alignment | 2 Who is left out, 3 What stands in the way, 4 What we built | 2, 3, 6 Recognition without a dataset |
+| Problem-solving and business viability | 2, 3, 6 Why it will succeed | 2, 9 Why it will succeed |
+| Technical execution and engineering | 5 Proof, not just a pitch | 4 Live demo, 5 Architecture, 6, 7 Engineering |
+| Design, accessibility and pitch | 4 | 4, 8 Designed for inclusion |
 
 ---
 
-## 3-minute pitch (`pitch-3min.html`, 6 slides)
+## 3-minute preliminary pitch (`pitch-3min.html`, 6 slides)
 
 | Time | Slide | Say |
 | --- | --- | --- |
-| 0:00 | 1 · Ishara | Ishara means "sign". It lets a deaf person who signs Moroccan Sign Language and a hearing person who only speaks Darija hold a conversation, through one phone. |
-| 0:20 | 2 · The problem | Around 200 000 Moroccans live with some degree of deafness. Interpreters are rare and never at the pharmacy counter. Darija has no standard spelling, so passing notes is slow and excludes many. Today, deaf people depend on gestures, paper or a relative. |
-| 0:55 | 3 · Our solution | One phone, two directions. The deaf person signs; each sign is recognised and Ishara speaks a natural Darija sentence. The hearing person answers by talking; the deaf person reads it on screen. |
-| 1:30 | 4 · How it works | Hand tracking runs on the phone, so no video is uploaded. The signer teaches each sign in 3 seconds, so it works with their hands and their variant. A language model turns sign order into natural Darija plus French. Open Darija models speak it and transcribe the answer, on one gaming GPU, in about 2 seconds. |
-| 2:05 | 5 · Built this weekend | Not a mock-up: an Android app and a live server. About 1 s to build the sentence, under 1 s to speak it, 0.6 s to transcribe the answer. 18 everyday signs, any new one in 3 seconds. |
-| 2:35 | 6 · Next | Real LSM data with deaf associations, signs in motion, and start at pharmacies, hospitals and administrations. Select us, and we will show you a live conversation. |
+| 0:00 | 1 · Ishara | Ishara means "sign". It lets a deaf person who signs Moroccan Sign Language and a hearing person who speaks Darija talk to each other, through one phone. |
+| 0:15 | 2 · Who is left out? | Around 200 000 Moroccans live with some degree of deafness. Interpreters are rare and never at the counter: pharmacy, doctor, bank, police, administration. |
+| 0:45 | 3 · What stands in the way? | Language: sign language has its own grammar and the pharmacist speaks Darija. Access: interpreters are rare and costly. Writing: Darija has no standard spelling, so notes are slow and exclude many. |
+| 1:15 | 4 · What we built | One phone, two directions. The deaf person signs; Ishara speaks a natural Darija sentence. The hearing person answers by talking; the deaf person reads it. |
+| 1:50 | 5 · Proof, not just a pitch | Not a mock-up: an Android app and a live server. ~2 s from the last sign to the spoken sentence, 0.6 s to transcribe the answer, 30 automated tests on every change. |
+| 2:25 | 6 · Why it will succeed | Feasible today on one consumer GPU, no per-minute interpreter cost. Private: no video leaves the phone. Personal: any signer teaches a sign in 3 s. First users: pharmacies, hospitals, administrations, with deaf associations. Select us, and we will show you a live conversation. |
 
----
-
-## 5-minute finalist presentation (`demo-5min.html`, 10 slides)
+## 5-minute final pitch (`demo-5min.html`, 10 slides)
 
 | Time | Slide | Say / do |
 | --- | --- | --- |
 | 0:00 | 1 · Ishara | Thank you for selecting us. Today we will not describe Ishara, we will show it. |
-| 0:15 | 2 · A scene | A deaf woman at a pharmacy signs that she is sick and needs a doctor. The pharmacist does not sign, and his Darija answer is lost on her. Gestures, paper, or a relative. At every counter. |
-| 0:45 | 3 · The problem | ~200 000 Moroccans with some degree of deafness; few interpreters; LSM only sporadic in media, schools and administrations; Darija has no standard spelling. |
-| 1:05 | 4 · Ishara | Both sides on one phone: signs become spoken Darija, spoken Darija becomes text. Let us show you. |
-| 1:25 | 5 · **Live demo** | See the runbook below. 90 seconds. |
-| 2:55 | 6 · How it works | Hand tracking on the phone; pose normalised and matched against the signer's own recordings; DeepSeek writes Darija + French (checked, with a fallback); Golha Darija voice and a Darija-tuned Whisper on one RTX 3060. |
-| 3:30 | 7 · Design choices | Private (no video leaves the phone), personal (teach a sign in 3 s, no dataset needed), grammar handled by the language model, Darija first. |
-| 4:00 | 8 · Measured | ~1 s sentence, 0.9 s voice, 0.6 s transcription; 10 of 12 GB GPU memory; 20 MB app. |
-| 4:20 | 9 · Limits and next | Today: static hand shapes, one hand, signs taught per signer, needs our server. Next: sequence models and two hands, a shared LSM dataset with deaf associations, smaller models on the phone. |
-| 4:45 | 10 · Close | Every counter can understand sign language, starting with pharmacies, hospitals and administrations. Thank you. |
+| 0:10 | 2 · Who is left out? | The pharmacy scene; ~200 000 deaf Moroccans; few interpreters; no standard spelling for Darija. |
+| 0:35 | 3 · What we built | Both sides on one phone. Let us show you. |
+| 0:55 | 4 · **Live demo** | See the runbook below (80 s). |
+| 2:15 | 5 · Design and architecture | Phone: hand tracking + recognition, no image uploaded. DeepSeek writes Darija + French, validated, with a fallback. Golha voice and Darija Whisper on our RTX 3060. React + Capacitor, FastAPI, docker compose. |
+| 2:45 | 6 · Recognition without a dataset | No public LSM dataset, so: normalise the pose into 70 numbers, match against the signer's own 3-second recordings, hold 0.7 s to confirm. Honest limit: static hand shapes; next, sequence models for signs in motion. |
+| 3:15 | 7 · Engineering | ~1 s / 0.9 s / 0.6 s, 10 of 12 GB; 30 tests, 3 CI jobs incl. APK build, end-to-end test with real hand photos and real Darija speech; architecture documented in the repo. |
+| 3:45 | 8 · Designed for inclusion | Readable by both sides (FR/AR, Darija + French), adapts to the signer (variants, limited mobility), never a dead end (picker, phone voice), private. |
+| 4:15 | 9 · Why it will succeed | Free for deaf users; institutions pay for a counter tablet, cheaper than an on-call interpreter; low running cost; pilot → shared LSM dataset → signs in motion. |
+| 4:45 | 10 · Close | Every counter can understand sign language. Thank you; questions welcome. |
 
-### Live demo runbook (slide 5)
+### Live demo runbook (slide 4)
 
-Two people: the **signer** holds the phone (front camera), and the **pharmacist** stands next to them.
+Two people: the **signer** holds the phone (front camera), the **pharmacist** stands next to them.
 
-1. Signer signs **أنا · مريض · بغيت · الطبيب** (ANA, MRID, BGHIT, TBIB), holding each sign
-   until the bar under the camera fills. The chips appear one by one. Tap **Dire**: the phone says
-   the Darija sentence and shows the French.
-2. Pharmacist taps **🎤 Écouter l'interlocuteur**, says *«الطبيب كاين فالطابق الأول»* ("the doctor is on
-   the first floor"), and taps **Terminer**. The text appears large in the history.
-3. If there is time: **Apprendre les signes** → pick a sign with 0 samples → **Enregistrer 3 s** →
-   back to **Conversation** → the new sign is recognised.
+1. Signer signs **أنا · مريض · بغيت · الطبيب** (ANA, MRID, BGHIT, TBIB), holding each sign until
+   the bar under the camera fills. Tap **Dire**: the phone says the Darija sentence and shows the French.
+2. Pharmacist taps **🎤 Écouter l'interlocuteur**, says *«الطبيب كاين فالطابق الأول»*, taps **Terminer**.
+   The text appears large in the history.
+3. If there is time: **Apprendre les signes** → a sign with 0 samples → **Enregistrer 3 s** →
+   **Conversation** → the new sign is recognised.
 
-Backup plans, in order:
-
-- A sign is not recognised → **Choisir un signe** and tap it. The rest of the flow is identical.
-- The voice takes long → the phone's own voice speaks if the server voice fails.
-- The server dot is red → check that Tailscale is on (see the checklist).
+Backups, in order: a missed sign → **Choisir un signe**; slow server voice → the phone's own voice
+speaks; nothing works → play the recorded demo video (a recorded video is accepted).
 
 ---
 
-## Morning checklist (15 minutes)
+## Q&A preparation
+
+**Is this real LSM?** The app recognises whatever signs the signer records. We demo with
+signs we recorded ourselves; real LSM vocabulary needs to be recorded with deaf signers,
+which is the first step of our pilot.
+
+**Why not train a deep model?** There is no public LSM dataset. k-nearest neighbours on a
+normalised pose works from three seconds of recordings, adapts to each person, and runs in
+under a millisecond on the phone. When a shared dataset exists, a trained model can replace
+the matcher without changing anything else.
+
+**What about signs with movement?** Today we handle static hand shapes with one hand. The
+next step is a sequence model over the landmark stream (the same 21 points per frame), plus
+two-hand support.
+
+**What does the language model add?** Sign languages have their own grammar; a list of signs
+is not a sentence. DeepSeek adds the small words and word order that make it natural Darija,
+plus French. Its output is validated (Arabic script, length, JSON) and falls back to the
+plain meanings if anything is wrong, so a model failure never blocks the conversation.
+
+**Privacy?** No camera image leaves the phone: only sign names, the sentence and a short
+voice clip are sent, over a private network. The server stores nothing.
+
+**What does it cost to run?** One consumer GPU (RTX 3060, 12 GB) runs the voice and the speech
+recognition for the demo; the language model is paid per use and costs very little per sentence.
+No per-minute fees.
+
+**Who pays?** Free for deaf users. Pharmacies, hospitals and administrations pay for a tablet
+at the counter, which is cheaper than an on-call interpreter.
+
+**Does it work offline?** Hand tracking and sign recognition do. Sentence building, voice and
+transcription need the server today; smaller on-phone models are on the roadmap. If the server
+voice fails, the phone's own voice speaks.
+
+**How accurate is the Darija speech recognition?** We use a Whisper large model fine-tuned on
+Darija; in our round-trip test, synthesised Darija came back almost word for word. Noisy rooms
+are harder; the transcript is shown so the signer can see what was understood.
+
+**Licences?** Golha's Darija voice is CC-BY-NC (non-commercial), fine for a demo; a commercial
+product needs a licensed Darija voice. The speech-recognition model and MediaPipe are Apache-2.0.
+
+---
+
+## Morning checklist
 
 1. **Server**: `curl http://100.78.82.98:8787/api/health` from any device on the tailnet must
    show `"llm":true,"tts":true,"stt":true`. If not, on the desktop:
-   `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice (Golha) to warm up.
-2. **Phone**: install `ishara.apk` from the latest GitHub release. Turn on the **Tailscale** app,
-   signed in to the same tailnet. Open Ishara: the dot next to the title must be green.
-3. **Record the signs** (the step only you can do): **Apprendre les signes** → for each demo sign
+   `cd ~/Hackaton/Ishara && docker compose up -d`, then wait ~2 minutes for the voice to warm up.
+2. **Phone**: install `ishara.apk` from the latest GitHub release, turn on the **Tailscale** app
+   (same tailnet), open Ishara: the dot next to the title must be green.
+3. **Record the signs** (only you can do this): **Apprendre les signes** → for each demo sign
    (ANA, MRID, BGHIT, TBIB, SALAM, SHUKRAN at least) do 2–3 takes of **Enregistrer 3 s** in the
-   room's light, moving the hand a little. Then **Exporter** to keep a copy of `model.json`.
+   room's light, moving the hand a little. **Exporter** to keep a copy.
 4. **Rehearse** the runbook twice. Hold each sign still until the bar is full; lower the hand
    between two identical signs.
 5. Phone volume up, battery charged, screen timeout off.
+6. **Submit before 12:00**: GitHub link + `pitch-3min.pdf` and `demo-5min.pdf` (files, not links).
