@@ -1,0 +1,27 @@
+# deps / builds
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# env
+.env
+.env.*
+!.env.example
+
+# android
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/local.properties
+*.apk
+!releases/*.apk
+
+# editors / os
+.idea/
+.vscode/
+.DS_Store
