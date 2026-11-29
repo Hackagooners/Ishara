@@ -307,6 +307,7 @@ name = "ishara-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "av" },
     { name = "fastapi" },
     { name = "httpx" },
     { name = "python-multipart" },
@@ -319,7 +320,6 @@ gpu = [
     { name = "nvidia-cudnn-cu12", marker = "sys_platform == 'linux'" },
 ]
 stt = [
-    { name = "av" },
     { name = "faster-whisper" },
 ]
 
@@ -331,7 +331,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "av", marker = "extra == 'stt'", specifier = ">=12,<16" },
+    { name = "av", specifier = ">=12,<16" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "faster-whisper", marker = "extra == 'stt'", specifier = ">=1.1" },
     { name = "httpx", specifier = ">=0.27" },

@@ -62,3 +62,34 @@ def test_speak_upstream_error_is_503():
         r = c.post("/api/speak", json={"text": "مرحبا"})
         assert c.get("/api/health").json()["tts"] is False
     assert r.status_code == 503
+
+
+def sine_wav(seconds: float = 0.5, rate: int = 24000) -> bytes:
+    import math
+
+    pcm = b"".join(
+        struct.pack("<h", int(8000 * math.sin(2 * math.pi * 440 * i / rate)))
+        for i in range(int(seconds * rate))
+    )
+    return wav(pcm, rate)
+
+
+def test_speak_sends_opus_when_accepted():
+    def golha_sine(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/prepare":
+            return httpx.Response(200, json={"parts": [{"text": "a", "language_id": "ar"}]})
+        return httpx.Response(200, content=sine_wav())
+
+    with client(Settings(tts_url="http://tts"), golha_sine) as c:
+        r = c.post("/api/speak", json={"text": "مرحبا"}, headers={"Accept": "audio/webm, audio/wav;q=0.5"})
+        plain = c.post("/api/speak", json={"text": "مرحبا"})
+    assert r.headers["content-type"] == "audio/webm"
+    assert r.content[:4] == b"\x1a\x45\xdf\xa3"  # EBML (WebM) header
+    assert len(r.content) < len(plain.content) / 3
+    assert plain.headers["content-type"] == "audio/wav"
+
+
+def test_opus_falls_back_to_none_on_bad_input():
+    from app.audio import wav_to_opus
+
+    assert wav_to_opus(b"not audio") is None
