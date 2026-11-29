@@ -212,11 +212,12 @@ to the server over HTTP on the private network.
 
 | Step | Time |
 | --- | --- |
-| Signs → Darija + French sentence | ~1.0 s |
-| Sentence → speech | ~0.9 s |
-| Darija speech → text | ~0.6 s |
+| Signs → Darija + French sentence | 0.8 s |
+| Sentence → speech (Opus) | 0.9 s |
+| Darija speech → text | 0.5 s |
 
-Median of 3 warm runs on the RTX 3060.
+Median of 5 warm runs on the RTX 3060, measured on the machine itself. Over Tailscale's
+relay from another network add roughly 0.3–0.7 s per request.
 
 ## Known limits
 

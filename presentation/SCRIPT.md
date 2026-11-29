@@ -44,7 +44,7 @@ If the mini-demo misbehaves, say "we will show it in full in the final" and move
 | 0:55 | 4 · **Live demo** | See the runbook below (80 s). |
 | 2:15 | 5 · Design and architecture | Phone: hand tracking + recognition, no image uploaded. DeepSeek writes Darija + French, validated, with a fallback. Golha voice and Darija Whisper on our RTX 3060. React + Capacitor, FastAPI, docker compose. |
 | 2:45 | 6 · Recognition without a dataset | No public LSM dataset, so: normalise the pose into 70 numbers, match against the signer's own 3-second recordings, hold 0.7 s to confirm. Honest limit: static hand shapes; next, sequence models for signs in motion. |
-| 3:15 | 7 · Engineering | ~1 s / 0.9 s / 0.6 s, 10 of 12 GB; 45 tests and 4 CI jobs on every PR (backend, frontend, APK, end-to-end run in Chrome with hand photos as the camera); architecture documented in the repo. |
+| 3:15 | 7 · Engineering | 0.8 s / 0.9 s / 0.5 s, 10 of 12 GB; 45 tests and 4 CI jobs on every PR (backend, frontend, APK, end-to-end run in Chrome with hand photos as the camera); architecture documented in the repo. |
 | 3:45 | 8 · Designed for inclusion | Readable by both sides (FR/AR, Darija + French), adapts to the signer (variants, limited mobility), never a dead end (picker, phone voice), private. |
 | 4:15 | 9 · Why it will succeed | Free for deaf users; institutions pay for a counter tablet, cheaper than an on-call interpreter; low running cost; pilot → shared LSM dataset → signs in motion. |
 | 4:45 | 10 · Close | Every counter can understand sign language. Thank you; questions welcome. |
