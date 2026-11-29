@@ -37,3 +37,11 @@ export const translate = (signs: SignDef[]) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ signs }),
   })
+
+/** French for a Darija transcript; null when the server cannot translate. */
+export const toFrench = (text: string) =>
+  call<{ french: string | null }>('/api/french', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  }).then((r) => r.french)

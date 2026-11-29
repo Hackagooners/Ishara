@@ -5,7 +5,7 @@ import { ListenButton } from './components/ListenButton'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TeachPanel } from './components/TeachPanel'
 import type { HandFrame } from './hooks/useHandTracker'
-import { getHealth, needsServer, translate } from './lib/api'
+import { getHealth, needsServer, toFrench, translate } from './lib/api'
 import { classify } from './lib/classifier'
 import { Dwell } from './lib/dwell'
 import { toFeatures } from './lib/features'
@@ -106,7 +106,10 @@ export default function App() {
     const pred = classify(f, L.model.samples)
     const st = dwell.current.update(pred, now)
     const sign = L.model.signs.find((x) => x.gloss === (st.accepted ?? st.candidate ?? pred?.gloss))
-    if (st.accepted && sign) setGlosses((g) => [...g, sign])
+    if (st.accepted && sign) {
+      setGlosses((g) => [...g, sign])
+      navigator.vibrate?.(40) // the signer cannot hear a confirmation sound
+    }
     show({
       label: sign ? `${sign.ar} · ${sign.fr}` : s.unknown,
       progress: st.progress,
@@ -260,7 +263,13 @@ export default function App() {
             )}
 
             <ListenButton
-              onText={(text) => setMessages((m) => [{ id: nextId++, who: 'speaker', darija: text }, ...m])}
+              onText={(text) => {
+                const id = nextId++
+                setMessages((m) => [{ id, who: 'speaker', darija: text }, ...m])
+                toFrench(text)
+                  .then((french) => french && setMessages((m) => m.map((x) => (x.id === id ? { ...x, french } : x))))
+                  .catch(() => {})
+              }}
             />
 
             <History messages={messages} onReplay={replay} />

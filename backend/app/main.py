@@ -38,6 +38,10 @@ class SpeakRequest(BaseModel):
     text: str = Field(min_length=1, max_length=400)
 
 
+class FrenchRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=600)
+
+
 class TranslateResponse(BaseModel):
     darija: str
     french: str
@@ -100,6 +104,11 @@ def create_app(
     async def translate(body: TranslateRequest, request: Request):
         signs = [s.model_dump() for s in body.signs]
         return await llm.compose(signs, settings, request.app.state.client)
+
+    @app.post("/api/french")
+    async def french(body: FrenchRequest, request: Request):
+        """French for a Darija transcript, so the signer can read the answer in either script."""
+        return {"french": await llm.to_french(body.text.strip(), settings, request.app.state.client)}
 
     @app.post("/api/speak", responses={200: {"content": {"audio/wav": {}}}})
     async def speak(body: SpeakRequest, request: Request):

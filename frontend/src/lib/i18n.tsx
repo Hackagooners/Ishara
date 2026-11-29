@@ -51,6 +51,8 @@ const fr = {
   micError: "Micro indisponible. Autorisez l'accès au micro.",
   sttError: 'Transcription impossible',
   nothingHeard: "Rien n'a été entendu, réessayez.",
+  enlarge: 'Afficher en grand',
+  tapToClose: 'Touchez pour fermer',
 }
 
 const ar: typeof fr = {
@@ -101,6 +103,8 @@ const ar: typeof fr = {
   micError: 'الميكرو ما خدامش. عطي الإذن للميكرو.',
   sttError: 'الكتابة ما خدماتش',
   nothingHeard: 'ما تسمع والو، عاود.',
+  enlarge: 'كبر النص',
+  tapToClose: 'ورك باش تسد',
 }
 
 export type Key = keyof typeof fr
