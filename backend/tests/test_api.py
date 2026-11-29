@@ -100,3 +100,16 @@ def test_french_validation():
     with make_client(Settings()) as c:
         assert c.post("/api/french", json={"text": ""}).status_code == 400
         assert c.post("/api/french", json={"text": "x" * 601}).status_code == 400
+
+
+def test_openapi_documents_every_endpoint():
+    schema = create_app(Settings()).openapi()
+    assert set(schema["paths"]) == {
+        "/api/health",
+        "/api/translate",
+        "/api/french",
+        "/api/speak",
+        "/api/transcribe",
+    }
+    assert "503" in schema["paths"]["/api/speak"]["post"]["responses"]
+    assert "ErrorResponse" in schema["components"]["schemas"]
