@@ -45,6 +45,12 @@ const fr = {
   teachHelp:
     'Choisissez un signe, appuyez sur Enregistrer et faites le signe pendant 3 secondes en bougeant un peu la main. Faites 2–3 enregistrements par signe.',
   translateError: 'Traduction impossible',
+  listen: "Écouter l'interlocuteur",
+  stopListening: 'Terminer',
+  transcribing: 'Transcription…',
+  micError: "Micro indisponible. Autorisez l'accès au micro.",
+  sttError: 'Transcription impossible',
+  nothingHeard: "Rien n'a été entendu, réessayez.",
 }
 
 const ar: typeof fr = {
@@ -89,6 +95,12 @@ const ar: typeof fr = {
   importModel: 'استيراد',
   teachHelp: 'ختار إشارة، ورك على سجل، ودير الإشارة 3 ثواني وحرك يدك شوية. دير 2 ولا 3 تسجيلات لكل إشارة.',
   translateError: 'الترجمة ما خدماتش',
+  listen: 'سمع للي كيهضر',
+  stopListening: 'سالي',
+  transcribing: 'كنكتبو…',
+  micError: 'الميكرو ما خدامش. عطي الإذن للميكرو.',
+  sttError: 'الكتابة ما خدماتش',
+  nothingHeard: 'ما تسمع والو، عاود.',
 }
 
 export type Key = keyof typeof fr

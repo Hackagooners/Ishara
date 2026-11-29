@@ -36,7 +36,7 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
                 </button>
               )}
             </div>
-            <div dir="rtl" className="text-xl leading-snug">
+            <div dir="auto" className={`leading-snug ${m.who === 'speaker' ? 'text-2xl' : 'text-xl'}`}>
               {m.darija}
             </div>
             {m.french && (

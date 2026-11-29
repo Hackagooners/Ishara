@@ -11,7 +11,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Speech-to-text runs on the GPU host; CI and laptops can skip it.
-stt = ["faster-whisper>=1.1"]
+stt = ["faster-whisper>=1.1", "av>=12,<16"]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
