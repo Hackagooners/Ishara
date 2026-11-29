@@ -22,7 +22,9 @@ ffmpeg -y -i inputs/speech.wav -af apad=pad_dur=6 -ar 48000 inputs/speech48.wav
 MIC=inputs/speech48.wav node drive.mjs inputs/victory.y4m listen
 ```
 
-Taught signs are kept in the Chrome profile (`.profile`, or `PROFILE=...`).
+Taught signs are kept in the Chrome profile (`.profile`, or `PROFILE=...`). `EXPECT=...` /
+`REJECT=...` make a run fail unless its output contains / does not contain a text; the `e2e`
+job in CI uses them on every pull request.
 
 What these runs caught before the demo:
 

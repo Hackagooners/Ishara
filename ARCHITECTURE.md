@@ -184,7 +184,9 @@ to the server over HTTP on the private network.
   machine, the per-frame session (sampling rate while teaching, accept-once, unknown poses)
   and the on-phone sentence fallback.
 - GitHub Actions on every pull request: backend lint (ruff) + tests, frontend lint
-  (oxlint) + tests + build, and an Android APK build uploaded as an artifact.
+  (oxlint) + tests + build, an Android APK build uploaded as an artifact, and an
+  end-to-end job that serves the built app from the real API and drives it in headless
+  Chrome with hand photos as the camera: teach two signs, recognise each, say one.
 - End to end (`e2e/`): the app is driven in headless Chrome with real hand photos as the
   camera and synthesised Darija speech as the microphone, against the deployed server:
   teach → recognise → hold to confirm → sentence → voice, and mic → transcript → French.

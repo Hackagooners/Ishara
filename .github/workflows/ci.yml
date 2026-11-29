@@ -61,3 +61,47 @@ jobs:
         with:
           name: ishara-apk
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+
+  # The real app in headless Chrome, with sample hand photos as the camera, against the real
+  # backend (no DeepSeek / voice / transcription here, so the fallbacks are what is exercised).
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      URL: http://localhost:8787/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+      - name: Build the web app
+        working-directory: frontend
+        run: npm ci && npm run build
+      - name: Start the API serving the web app
+        working-directory: backend
+        run: |
+          uv sync
+          STATIC_DIR=../frontend/dist nohup uv run uvicorn app.main:app --port 8787 > ../api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:8787/api/health && exit 0; sleep 1; done
+          cat ../api.log; exit 1
+      - name: Prepare camera inputs
+        working-directory: e2e
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          npm ci
+          ./make-inputs.sh
+      - name: Teach two signs, recognise each, then say one
+        working-directory: e2e
+        run: |
+          export CHROME=$(command -v google-chrome || command -v google-chrome-stable)
+          EXPECT="exemples" REJECT="| 0 exemples" node drive.mjs inputs/thumb_up.y4m teach SALAM
+          EXPECT="exemples" REJECT="| 0 exemples" node drive.mjs inputs/victory.y4m teach SHUKRAN
+          EXPECT='chips: ["السلام bonjour"]' node drive.mjs inputs/thumb_up.y4m recognize
+          EXPECT='chips: ["شكرا merci"]' node drive.mjs inputs/victory.y4m recognize
+          EXPECT='شكرا | merci' node drive.mjs inputs/victory.y4m say
+      - if: failure()
+        run: cat api.log || true
