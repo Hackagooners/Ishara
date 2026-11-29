@@ -32,7 +32,14 @@ class STT:
 
             s = self.settings
             log.info("loading %s on %s", s.stt_model, s.stt_device)
-            self.model = WhisperModel(s.stt_model, device=s.stt_device, compute_type=s.stt_compute_type)
+            model = WhisperModel(s.stt_model, device=s.stt_device, compute_type=s.stt_compute_type)
+            # One pass over a second of near-silence initialises the GPU kernels, so the first
+            # real request is as fast as the next ones. "ready" is only reported after it.
+            import numpy as np
+
+            warm = (np.random.default_rng(0).standard_normal(16000) * 1e-3).astype(np.float32)
+            list(model.transcribe(warm, language=s.stt_language, beam_size=1, vad_filter=False)[0])
+            self.model = model
             log.info("stt ready")
         except Exception as exc:
             self.error = str(exc)
