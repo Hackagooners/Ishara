@@ -20,7 +20,7 @@
   --app-blue-soft: #e0f2fe;
   --app-amber: #f59e0b;
   --app-amber-soft: #fef3c7;
-  --sans: 'DM Sans', 'Noto Sans', system-ui, sans-serif;
+  --sans: 'DM Sans', 'Noto Sans', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   --arabic: 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
 }
 
@@ -167,7 +167,16 @@ aside.notes { display: none; }
 .dark .num { color: var(--sand); }
 .hint { position: fixed; right: 16px; bottom: 12px; font-size: 13px; color: #a08a80; font-family: var(--sans); }
 
+/* rehearsal aids (N, T) */
+.speaker-notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; padding: 18px 26px; background: rgba(28, 18, 16, .94); color: #f6f3ea; font: 20px/1.45 var(--sans); z-index: 10; }
+.speaker-notes.on { display: block; }
+.rehearsal-timer { display: none; position: fixed; left: 16px; top: 12px; padding: 6px 14px; border-radius: 999px; background: rgba(28, 18, 16, .85); color: #bfdc80; font: 700 22px var(--sans); z-index: 10; font-variant-numeric: tabular-nums; }
+.rehearsal-timer.on { display: block; }
+.rehearsal-timer[data-state='soon'] { color: #f59e0b; }
+.rehearsal-timer[data-state='over'] { color: #f87171; }
+
 @media print {
+  .speaker-notes, .rehearsal-timer { display: none !important; }
   @page { size: 1920px 1080px; margin: 0; }
   html, body { background: white; height: auto; overflow: visible; }
   .deck { position: static; transform: none !important; width: 1920px; height: auto; }

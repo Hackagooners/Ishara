@@ -6,7 +6,8 @@ present. Submission by **Sunday 12:00 PM**: GitHub link + presentation as a **PD
 PowerPoint file** (not a link). The jury also reviews the repository's design and architecture.
 
 Open a deck in a browser (`pitch-3min.html`, `demo-5min.html`): ← → to move, **F** for
-fullscreen. The speaker text of each slide is also in the HTML (`<aside class="notes">`).
+fullscreen, **N** to show the speaker notes of the current slide, **T** to start a rehearsal
+timer (amber in the last 30 s, red when over time). Neither appears in the PDF.
 The PDFs are the same slides.
 
 ## How the slides map to the judging (4 × 25 points)
