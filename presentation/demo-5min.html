@@ -83,7 +83,7 @@
       <div class="card"><span class="tag s">Our RTX 3060</span><h3>Voice and ears</h3><p>Golha Darija TTS and a Darija-tuned Whisper, open models.</p></div>
     </div>
     <p style="margin-top:48px">React + Capacitor app · FastAPI server · docker compose · private network (Tailscale) · every part degrades instead of failing.</p>
-    <aside class="notes">Hand tracking runs on the phone, so only sign names, text and a short voice clip leave it. Recognition compares the pose with the signer's own recordings. DeepSeek turns the sign order into natural Darija with French; its output is validated and falls back to the plain meanings. Darija voice and Darija speech recognition are open models on our RTX 3060. The whole stack is a React app wrapped for Android, a FastAPI server and docker compose.</aside>
+    <aside class="notes">Hand tracking runs on the phone, so only sign names, text and a short voice clip leave it. Recognition matches the pose against the signer's own recordings. DeepSeek turns the sign order into natural Darija with French, validated, with a fallback. The Darija voice and speech recognition are open models on our RTX 3060.</aside>
   </section>
 
   <!-- 6 · 2:45–3:15 -->
@@ -96,7 +96,7 @@
       <div class="card"><div class="n">3</div><h3>Confirm</h3><p>Hold 0.7 s to add a sign; it is locked until the hand moves on, so nothing repeats.</p></div>
     </div>
     <p style="margin-top:44px" class="note">Today: static hand shapes, one hand. Next: sequence models over landmark streams for signs in motion.</p>
-    <aside class="notes">This is our main technical idea. There is no public Moroccan Sign Language dataset, so we do not train a model: the pose is normalised into seventy numbers that ignore position, size and handedness, and matched against the signer's own three-second recordings. A sign must be held for 0.7 seconds and is locked until the hand moves on. The honest limit: static hand shapes today; signs in motion need sequence models, which is our next step.</aside>
+    <aside class="notes">This is our main technical idea. There is no public Moroccan Sign Language dataset, so we do not train a model. We normalise the hand pose into seventy numbers and match it against the signer's own three-second recordings; a sign is held 0.7 seconds and locked until the hand moves on. The honest limit: static hand shapes today; signs in motion are next.</aside>
   </section>
 
   <!-- 7 · 3:15–3:45 -->

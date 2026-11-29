@@ -24,12 +24,14 @@ The PDFs are the same slides.
 
 | Time | Slide | Say |
 | --- | --- | --- |
-| 0:00 | 1 · Ishara | Ishara means "sign". It lets a deaf person who signs Moroccan Sign Language and a hearing person who speaks Darija talk to each other, through one phone. |
-| 0:15 | 2 · Who is left out? | Around 200 000 Moroccans live with some degree of deafness. Interpreters are rare and never at the counter: pharmacy, doctor, bank, police, administration. |
-| 0:45 | 3 · What stands in the way? | Language: sign language has its own grammar and the pharmacist speaks Darija. Access: interpreters are rare and costly. Writing: Darija has no standard spelling, so notes are slow and exclude many. |
-| 1:15 | 4 · What we built | One phone, two directions. The deaf person signs; Ishara speaks a natural Darija sentence. The hearing person answers by talking; the deaf person reads it. |
-| 1:50 | 5 · Proof, not just a pitch | Not a mock-up: an Android app and a live server. ~2 s from the last sign to the spoken sentence, 0.6 s to transcribe the answer, 41 automated tests on every change. |
+| 0:00 | 1 · Ishara | Imagine walking into a pharmacy, sick, and nobody understands you. For deaf Moroccans that is every day. We are team bits, and this is Ishara, "sign": one phone between a deaf person who signs LSM and a hearing person who speaks Darija. |
+| 0:25 | 2 · Who is left out? | Around 200 000 Moroccans live with some degree of deafness. Interpreters are rare and never at the counter: pharmacy, doctor, bank, police. These are the people everyday services do not reach. |
+| 0:50 | 3 · What stands in the way? | Language: sign language has its own grammar and the pharmacist speaks Darija. Access: interpreters are rare and costly. Writing: Darija has no standard spelling, so notes are slow and exclude many. |
+| 1:15 | 4 · What we built | One phone, two directions. Signs become a spoken Darija sentence; the answer comes back as text in Darija and French. No interpreter, no typing, nothing to install for the pharmacist. |
+| 1:45 | 5 · Proof, not just a pitch | **10-second live mini-demo**: sign أنا and مريض, tap **Dire**, the phone speaks. Then: built this weekend: Android app, GPU server with Darija voice and speech recognition, 41 tests, an end-to-end test on every change; ~2 s from the last sign to the voice. |
 | 2:25 | 6 · Why it will succeed | Feasible today on one consumer GPU, no per-minute interpreter cost. Private: no video leaves the phone. Personal: any signer teaches a sign in 3 s. First users: pharmacies, hospitals, administrations, with deaf associations. Select us, and we will show you a live conversation. |
+
+If the mini-demo misbehaves, say "we will show it in full in the final" and move on; the slide carries the proof.
 
 ## 5-minute final pitch (`demo-5min.html`, 10 slides)
 
