@@ -133,4 +133,7 @@ with your own hands; it is a stronger backup.
 4. **Rehearse** the runbook twice. Hold each sign still until the bar is full; lower the hand
    between two identical signs.
 5. Phone volume up, battery charged, screen timeout off.
-6. **Submit before 12:00**: GitHub link + `pitch-3min.pdf` and `demo-5min.pdf` (files, not links).
+6. **The repository is private.** The jury reviews it, so before submitting either make it public
+   (Settings → General → Danger zone → Change visibility) or add the jurors' GitHub accounts as
+   collaborators. Check the link in a private browser window.
+7. **Submit before 12:00**: GitHub link + `pitch-3min.pdf` and `demo-5min.pdf` (files, not links).

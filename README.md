@@ -11,6 +11,17 @@ person who speaks Darija talk to each other through one phone.
 - **Hearing person → signer:** the hearing person taps the mic and talks; the
   phone shows what they said, in large text, for the signer to read.
 
+## For the jury
+
+| What | Where |
+| --- | --- |
+| How it is built and why | [ARCHITECTURE.md](ARCHITECTURE.md): components, data flow, API, design decisions, failure handling, privacy, inclusive design |
+| The app | latest [release](https://github.com/Hackagooners/Ishara/releases/latest): `ishara.apk`, the slides, and `ishara-demo.mp4` (a 43 s recorded demo) |
+| Tests | `backend/tests` (pytest), `frontend/src/lib/*.test.ts` (vitest), [`e2e/`](e2e/README.md): the real app in Chrome with hand photos as the camera; all of it runs in [CI](.github/workflows/ci.yml) on every pull request |
+| Recognition core | [`frontend/src/lib/`](frontend/src/lib): `features.ts` → `classifier.ts` → `dwell.ts` → `session.ts` |
+| Server | [`backend/app/`](backend/app): `main.py` routes, `schemas.py` API types, `llm.py`, `tts.py`, `stt.py`; OpenAPI docs at `/docs` |
+| Presentations | [`presentation/`](presentation): the 3- and 5-minute decks and the speaker script |
+
 <table>
   <tr>
     <td><img src="docs/screenshots/1-sign.png" width="200" alt="A sign recognised: شكرا · merci"></td>
