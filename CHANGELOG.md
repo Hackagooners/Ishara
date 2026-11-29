@@ -4,6 +4,10 @@ Every change went through a pull request with CI (backend, frontend, Android APK
 run and accessibility audit). Each release ships the APK, the two presentations and the
 recorded demo video.
 
+## 0.3.11 — Stable signing
+- Every APK is signed with the same key, so a newer build installs over an older one and keeps
+  the signs recorded on the phone. One-page demo cheat sheet.
+
 ## 0.3.10 — Opus voice
 - The voice is sent as Opus (≈10× smaller than WAV): about a second faster per sentence over
   the Tailscale relay. Speech recognition warms up before it reports ready.
