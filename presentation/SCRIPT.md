@@ -129,7 +129,8 @@ with your own hands; it is a stronger backup.
    answers but a part is still warming up; ⚙ Réglages shows which (sentences, voice, listening).
 3. **Record the signs** (only you can do this): **Apprendre les signes** → for each demo sign
    (ANA, MRID, BGHIT, TBIB, SALAM, SHUKRAN at least) do 2–3 takes of **Enregistrer 3 s** in the
-   room's light, moving the hand a little. **Exporter** to keep a copy.
+   room's light, moving the hand a little, until each count turns green (40+ samples).
+   **Exporter** opens the share sheet: save `model.json` to Drive or send it to yourself.
 4. **Rehearse** the runbook twice. Hold each sign still until the bar is full; lower the hand
    between two identical signs.
 5. Phone volume up, battery charged, screen timeout off.

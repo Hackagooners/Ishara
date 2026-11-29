@@ -3,6 +3,11 @@ import { useT } from '../lib/i18n'
 import { shareFile } from '../lib/shareFile'
 import { exportModel, type Model, parseModel } from '../lib/store'
 
+/** About two takes on a phone (a 3 s take records ~35 samples); the help text asks for 2–3. */
+const ENOUGH_SAMPLES = 40
+
+const countColor = (n: number) => (n === 0 ? 'text-red-700' : n < ENOUGH_SAMPLES ? 'text-amber-700' : 'text-green-700')
+
 type Props = {
   model: Model
   setModel: (m: Model) => void
@@ -46,6 +51,10 @@ export function TeachPanel({ model, setModel, selected, setSelected, phase, onRe
   return (
     <section className="flex flex-col gap-3">
       <p className="text-sm text-slate-600">{t('teachHelp')}</p>
+      <p className="text-xs text-slate-600">
+        <span className="text-red-700">● 0</span> · <span className="text-amber-700">● &lt; {ENOUGH_SAMPLES}</span> ·{' '}
+        <span className="text-green-700">● {ENOUGH_SAMPLES}+</span> {t('samples')}
+      </p>
 
       <div className="flex items-center gap-2">
         <button
@@ -95,7 +104,7 @@ export function TeachPanel({ model, setModel, selected, setSelected, phase, onRe
             <div className="text-xs text-slate-600">
               {s.ar} · {s.fr}
             </div>
-            <div className={`text-xs ${counts.get(s.gloss) ? 'text-green-700' : 'text-red-600'}`}>
+            <div className={`text-xs ${countColor(counts.get(s.gloss) ?? 0)}`}>
               {counts.get(s.gloss) ?? 0} {t('samples')}
             </div>
           </button>

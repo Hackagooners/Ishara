@@ -25,7 +25,9 @@ export default function App() {
   const [textScale, setTextScale] = useTextScale()
   const t = (k: Key) => STRINGS[lang][k]
   const [tab, setTab] = useState<Tab>('chat')
-  const [facing, setFacing] = useState<'user' | 'environment'>('user')
+  const [facing, setFacing] = useState<'user' | 'environment'>(() =>
+    localStorage.getItem('ishara.facing') === 'environment' ? 'environment' : 'user',
+  )
   const [model, setModelState] = useState<Model>(emptyModel)
   const [overlay, setOverlay] = useState<Overlay>({ label: '', progress: 0, tone: 'idle' })
   const [settings, setSettings] = useState(needsServer)
@@ -132,7 +134,11 @@ export default function App() {
         <main className="flex flex-col gap-3">
         <CameraView
           facing={facing}
-          onFlip={() => setFacing(facing === 'user' ? 'environment' : 'user')}
+          onFlip={() => {
+            const next = facing === 'user' ? 'environment' : 'user'
+            localStorage.setItem('ishara.facing', next)
+            setFacing(next)
+          }}
           onFrame={onFrame}
           overlay={overlay}
         />
