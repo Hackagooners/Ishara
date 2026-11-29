@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ishara — demo cheat sheet</title>
+<style>
+  @font-face { font-family: 'DM Sans'; src: url('fonts/DMSans.ttf') format('truetype'); font-weight: 100 1000; }
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.4pt/1.36 'DM Sans', 'Noto Sans', 'Noto Sans Arabic', sans-serif; color: #51302a; margin: 0; }
+  h1 { font-size: 22pt; margin: 0; } h1 span { color: #7a5a52; font-weight: 400; font-size: 12pt; margin-left: 8px; }
+  h2 { font-size: 11pt; margin: 10px 0 5px; padding: 4px 10px; background: #51302a; color: #f6f3ea; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 0 16px; }
+  ol, ul { margin: 0; padding-left: 18px; } li { margin: 2px 0; }
+  .ar { font-family: 'Noto Sans Arabic', sans-serif; direction: rtl; unicode-bidi: isolate; font-size: 12pt; }
+  code { background: #ece7d8; padding: 0 4px; border-radius: 4px; font-size: 9.5pt; }
+  .box { border: 2px solid #bfdc80; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+  .muted { color: #7a5a52; }
+  table { border-collapse: collapse; width: 100%; } td { padding: 3px 4px; border-bottom: 1px solid #e6e0d7; vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 700; padding-right: 8px; width: 1%; }
+</style>
+</head>
+<body>
+<h1>Ishara · demo cheat sheet <span>Team bits · neoCedrus Hackathon 2026</span></h1>
+<p class="muted">Preliminary: 3 min pitch + 1 min Q&amp;A · Final: 5 min pitch + 2 min Q&amp;A · all three members present · submit GitHub link + PDFs before 12:00 (repo must be public or shared with the jury).</p>
+
+<div class="grid">
+<div>
+<h2>Before going on stage</h2>
+<ol>
+  <li>Laptop on the tailnet: <code>deploy/desktop/check.sh</code> → <b>All good.</b></li>
+  <li>Phone: Tailscale on, Ishara open, dot <b>green</b> (amber = still warming up; ⚙ shows which part).</li>
+  <li>Demo signs recorded, each count <b>green</b>; each recognised as itself in Conversation.</li>
+  <li><b>Effacer l'historique</b>, volume up, screen timeout off, battery charged.</li>
+  <li>Decks open in the browser: <b>F</b> fullscreen, <b>N</b> notes, <b>T</b> timer.</li>
+</ol>
+
+<h2>Live demo (final, slide 4, ~80 s)</h2>
+<ol>
+  <li>Signer, in this order (hold each until the bar fills):<br /><span class="ar">أنا · مريض · بغيت · الطبيب</span><br />then tap <b>Dire</b>.</li>
+  <li>Pharmacist: switch <b>Darija</b>, tap 🎤 and say:<br /><span class="ar">واخا، غادي نعطيك الدوا دابا</span><br />then tap <b>Terminer</b>.</li>
+  <li>Tap the answer → full screen for the signer.</li>
+  <li>If time: Apprendre les signes → a 0-sample sign → Enregistrer 3 s → recognised.</li>
+</ol>
+<p class="muted">Preliminary pitch: 10-second mini-demo on slide 5: sign <span class="ar">أنا</span> then <span class="ar">مريض</span>, tap <b>Dire</b>.</p>
+
+<div class="box"><b>If something goes wrong</b>
+<ul>
+  <li>Sign missed → <b>Choisir un signe</b>, tap it.</li>
+  <li>Red dot / no server → keep going: Dire still speaks (phone voice).</li>
+  <li>Nothing works → play <code>ishara-demo.mp4</code> (recorded video is accepted).</li>
+  <li>Server down → on the desktop: <code>cd ~/Hackaton/Ishara &amp;&amp; docker compose up -d</code>, ~2 min.</li>
+</ul></div>
+</div>
+
+<div>
+<h2>Numbers to remember</h2>
+<table>
+  <tr><td>~200 000</td><td>Moroccans with some degree of deafness (Le Matin, 2012)</td></tr>
+  <tr><td>0.8 / 0.9 / 0.5 s</td><td>signs → sentence / sentence → voice / speech → text (server median)</td></tr>
+  <tr><td>~2 s</td><td>last sign → spoken sentence</td></tr>
+  <tr><td>10 / 12 GB</td><td>GPU memory, voice + speech recognition on one RTX 3060</td></tr>
+  <tr><td>45 tests · 4 CI jobs</td><td>incl. APK build, end-to-end run in Chrome, WCAG 2.1 AA audit (0 violations)</td></tr>
+</table>
+
+<h2>Q&amp;A in one line each</h2>
+<table>
+  <tr><td>Real LSM?</td><td>It recognises the signs the signer records; real LSM vocabulary is recorded with deaf signers in our pilot.</td></tr>
+  <tr><td>Why no deep model?</td><td>No public LSM dataset; k-NN on a normalised pose works from 3 s and adapts to each person.</td></tr>
+  <tr><td>Movement?</td><td>Static hand shapes today; next, sequence models over the same landmark stream, two hands.</td></tr>
+  <tr><td>Why an LLM?</td><td>Sign grammar ≠ Darija; it adds the small words. Output is validated, with a fallback.</td></tr>
+  <tr><td>Privacy?</td><td>No image leaves the phone; the server stores nothing.</td></tr>
+  <tr><td>Cost / who pays?</td><td>One consumer GPU, no per-minute fees; free for deaf users, counters pay for a tablet.</td></tr>
+  <tr><td>Offline?</td><td>Recognition yes; sentence, voice and transcription need the server; phone voice as fallback.</td></tr>
+  <tr><td>Accuracy?</td><td>Darija Whisper: ~22 % character errors on our synthetic test; transcript shown so the signer sees it.</td></tr>
+  <tr><td>French speaker?</td><td>Switch next to the mic: French is transcribed word for word.</td></tr>
+  <tr><td>Licences?</td><td>Golha voice CC-BY-NC (demo OK, product needs a licensed voice); STT and MediaPipe Apache-2.0.</td></tr>
+</table>
+</div>
+</div>
+</body>
+</html>
