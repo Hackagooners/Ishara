@@ -43,22 +43,10 @@ export function speakOnDevice(text: string, lang = 'ar-MA'): boolean {
   return true
 }
 
-const words = new Map<string, Promise<string>>()
-
 /**
- * One signed word, spoken right away. Server voice when it answers (cached per word, so a
- * repeated sign plays instantly), otherwise the device's voice.
+ * One signed word, spoken right away with the device's voice: instant, and the server's
+ * sentence voice adds made-up speech after a lone word. The sentence on "Dire" keeps it.
  */
-export function speakWord(text: string, online: boolean | null) {
-  if (online === false) {
-    speakOnDevice(text)
-    return
-  }
-  let audio = words.get(text)
-  if (!audio) {
-    audio = synthesize(text)
-    words.set(text, audio)
-    audio.catch(() => words.delete(text))
-  }
-  audio.then(play).catch(() => speakOnDevice(text))
+export function speakWord(text: string) {
+  speakOnDevice(text)
 }

@@ -43,9 +43,9 @@ export default function App() {
   // The camera loop runs outside React renders, so it reads the latest state from a ref.
   const session = useRef(new SignSession())
   const training = useMemo(() => expandSamples(model.samples), [model.samples])
-  const live = useRef({ model, training, tab, phase, selected, lang, speakEach, online, lastOverlay: '' })
+  const live = useRef({ model, training, tab, phase, selected, lang, speakEach, lastOverlay: '' })
   useLayoutEffect(() => {
-    live.current = { ...live.current, model, training, tab, phase, selected, lang, speakEach, online }
+    live.current = { ...live.current, model, training, tab, phase, selected, lang, speakEach }
   })
 
   useEffect(() => {
@@ -75,7 +75,7 @@ export default function App() {
     if (r.accepted) {
       convo.add(r.accepted)
       navigator.vibrate?.(40) // the signer cannot hear a confirmation sound
-      if (L.speakEach) speakWord(r.accepted.ar, L.online)
+      if (L.speakEach) speakWord(r.accepted.ar)
     }
     // Re-render only when what is shown changes (progress in 5 % steps).
     const key = `${r.overlay.label}|${r.overlay.tone}|${Math.round(r.overlay.progress * 20)}`
