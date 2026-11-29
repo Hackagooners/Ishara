@@ -7,6 +7,7 @@ import { useConversation } from './hooks/useConversation'
 import type { HandFrame } from './hooks/useHandTracker'
 import { useLanguage } from './hooks/useLanguage'
 import { useServerHealth } from './hooks/useServerHealth'
+import { useTextScale } from './hooks/useTextScale'
 import { allReady, type Health, needsServer } from './lib/api'
 import { toFeatures } from './lib/features'
 import { type Key, LangContext, STRINGS } from './lib/i18n'
@@ -21,6 +22,7 @@ const RECORD_MS = 3000
 
 export default function App() {
   const [lang, setLang] = useLanguage()
+  const [textScale, setTextScale] = useTextScale()
   const t = (k: Key) => STRINGS[lang][k]
   const [tab, setTab] = useState<Tab>('chat')
   const [facing, setFacing] = useState<'user' | 'environment'>('user')
@@ -147,7 +149,15 @@ export default function App() {
           />
         )}
 
-        {settings && <SettingsDialog online={online} health={health} onClose={() => setSettings(false)} />}
+        {settings && (
+          <SettingsDialog
+            online={online}
+            health={health}
+            textScale={textScale}
+            setTextScale={setTextScale}
+            onClose={() => setSettings(false)}
+          />
+        )}
       </div>
     </LangContext.Provider>
   )
