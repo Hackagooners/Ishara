@@ -109,6 +109,12 @@ In **Conversation**, hold a sign until the bar fills (about 0.7 s). Lower the
 hand or change sign to add the next one. **Choisir un signe** adds a sign by
 hand if recognition has trouble. **Dire** builds the sentence and says it.
 
+## Presentations
+
+`presentation/` holds the 3-minute pitch and the 5-minute finalist deck (HTML and PDF), plus
+[`SCRIPT.md`](presentation/SCRIPT.md): what to say on each slide, the live-demo runbook and a
+morning checklist.
+
 ## Development
 
 ```bash

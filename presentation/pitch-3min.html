@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ishara — 3-minute pitch</title>
+<link rel="stylesheet" href="deck.css" />
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 · 0:00–0:20 -->
+  <section class="slide cover">
+    <div class="kicker">Hackathon pitch</div>
+    <div class="row center" style="gap:0">
+      <h1>Ishara</h1><span class="ar-title">إشارة</span>
+    </div>
+    <p class="lead">Sign language in, spoken Darija out.<br />One phone between a deaf signer and a hearing speaker.</p>
+    <div class="team">Team bits</div>
+    <aside class="notes">
+      Ishara means "sign" in Arabic. It is an app that lets a deaf person who signs Moroccan Sign Language
+      and a hearing person who only speaks Darija hold a conversation, through one phone.
+    </aside>
+  </section>
+
+  <!-- 2 · 0:20–0:55 -->
+  <section class="slide">
+    <div class="kicker">The problem</div>
+    <h2>Everyday conversations still need a piece of paper.</h2>
+    <div class="cards three">
+      <div class="card"><div class="stat">~200&#8239;000</div><p>Moroccans live with some degree of deafness.</p></div>
+      <div class="card"><div class="stat amber">Few</div><p>qualified Moroccan Sign Language (LSM) interpreters, and none at the pharmacy counter.</p></div>
+      <div class="card"><div class="stat">Darija</div><p>has no standard spelling: passing written notes is slow and does not work for everyone.</p></div>
+    </div>
+    <p style="margin-top:44px">At the pharmacy, the doctor, the bank or the police station, deaf people depend on gestures, paper or a relative.</p>
+    <div class="src">Sources: Le Matin, 3rd International Deaf Forum of Morocco (2012); Afrik.com and Infomédiaire on the interpreter shortage and LSM's sporadic use in media and administrations.</div>
+    <aside class="notes">
+      Around two hundred thousand Moroccans live with some degree of deafness. Interpreters are rare and
+      never there when you need them, at a pharmacy counter for example. And Darija has no standard spelling,
+      so passing notes is slow and does not work for everyone. Today, deaf people depend on gestures, paper or a relative.
+    </aside>
+  </section>
+
+  <!-- 3 · 0:55–1:30 -->
+  <section class="slide">
+    <div class="kicker">Our solution</div>
+    <div class="row grow center" style="gap:120px; margin-top:-30px">
+      <div class="phone"><div class="screen">
+        <div class="bar">Ishara <span class="dot"></span></div>
+        <div class="cam">
+          <svg viewBox="0 0 100 100"><g fill="#f8fafc"><rect x="32" y="46" width="48" height="46" rx="14"/><rect x="33" y="16" width="10" height="44" rx="5"/><rect x="45" y="6" width="10" height="54" rx="5"/><rect x="57" y="8" width="10" height="52" rx="5"/><rect x="69" y="18" width="10" height="42" rx="5"/><rect x="30" y="40" width="11" height="44" rx="5.5" transform="rotate(-38 36 82)"/></g></svg>
+          <div class="label"><span class="ar">مريض</span> · malade</div>
+        </div>
+        <div class="chips"><span class="chip ar">أنا</span><span class="chip ar">مريض</span><span class="chip ar">بغيت</span><span class="chip ar">الطبيب</span></div>
+        <div class="bubble me"><div class="who">Signer · 🔊</div><div class="ar">أنا مريض وبغيت نشوف الطبيب.</div><div class="fr">Je suis malade et je veux voir le médecin.</div></div>
+        <div class="bubble them"><div class="who">Speaker</div><div class="ar">الطبيب كاين فالطابق الأول.</div></div>
+        <div class="mic">🎤 Listen</div>
+      </div></div>
+      <div class="col" style="gap:60px">
+        <div>
+          <h3 class="blue">① Signs → spoken Darija</h3>
+          <p>The camera reads the signs. Ishara turns them into one natural Darija sentence and says it out loud.</p>
+        </div>
+        <div>
+          <h3 style="color:var(--amber)">② Speech → text to read</h3>
+          <p>The hearing person taps the mic and talks. The signer reads what they said, in large text.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      One phone, two directions. The deaf person signs in front of the camera: each sign is recognised,
+      and Ishara builds a natural Darija sentence and speaks it. The hearing person answers by talking to the phone,
+      and the deaf person reads the answer on screen.
+    </aside>
+  </section>
+
+  <!-- 4 · 1:30–2:05 -->
+  <section class="slide">
+    <div class="kicker">How it works</div>
+    <h2>Private by design, built for Darija.</h2>
+    <div class="flow">
+      <div class="step"><span class="tag phone-t">On the phone</span><h3>Hand tracking</h3><p>21 hand points per frame. The camera image never leaves the phone.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="tag phone-t">On the phone</span><h3>Sign recognition</h3><p>Taught by the signer in 3 seconds per sign: their hands, their regional variant.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="tag cloud-t">Language model</span><h3>Darija sentence</h3><p>Signs follow sign-language grammar. The model writes natural Darija + French.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="tag gpu-t">Our GPU server</span><h3>Darija voice &amp; ears</h3><p>Darija text-to-speech and Darija speech recognition, open models.</p></div>
+    </div>
+    <p class="mt"><strong>About 2 seconds</strong> from the last sign to the spoken sentence, on one consumer gaming GPU.</p>
+    <aside class="notes">
+      Hand tracking runs on the phone, so no video is ever uploaded. Recognition is personal: the signer teaches
+      each sign in three seconds, so it works with their own hands and their regional variant. Because sign language has its
+      own grammar, a language model rewrites the signs into a natural Darija sentence, with a French translation.
+      Then open Darija models speak it, and transcribe the answer. All of this runs on one gaming graphics card.
+    </aside>
+  </section>
+
+  <!-- 5 · 2:05–2:35 -->
+  <section class="slide">
+    <div class="kicker">Built this weekend</div>
+    <h2>It already works, end to end.</h2>
+    <div class="cards four">
+      <div class="card"><div class="stat">APK</div><p>Android app, French and Arabic interface.</p></div>
+      <div class="card"><div class="stat">1.0 s</div><p>signs → Darija + French sentence</p></div>
+      <div class="card"><div class="stat">0.9 s</div><p>sentence → Darija voice</p></div>
+      <div class="card"><div class="stat amber">0.6 s</div><p>Darija speech → text</p></div>
+    </div>
+    <ul class="clean">
+      <li>Live server on an RTX 3060 (10 of 12 GB used)</li>
+      <li>18 starter signs for everyday needs, any new sign in 3 seconds</li>
+    </ul>
+    <aside class="notes">
+      This is not a mock-up. We have an Android app and a live server. Measured on our server: about one second to build
+      the sentence, under one second to speak it, and about half a second to transcribe the answer.
+      It ships with eighteen everyday signs, and any new sign can be added in three seconds.
+    </aside>
+  </section>
+
+  <!-- 6 · 2:35–3:00 -->
+  <section class="slide">
+    <div class="kicker">Next</div>
+    <h2>From a demo to a daily tool.</h2>
+    <ul class="clean">
+      <li><strong>Real LSM data</strong> recorded with deaf associations, shared across users</li>
+      <li><strong>Signs in motion</strong>: sequence models, not only hand shapes</li>
+      <li><strong>Counters first</strong>: pharmacies, hospitals, administrations</li>
+    </ul>
+    <div class="cta">Select us, and we will show you a live conversation.</div>
+    <aside class="notes">
+      Next, we want to record real LSM with deaf associations, move from hand shapes to signs in motion, and start where it hurts most:
+      pharmacies, hospitals and administration counters. Select us, and in the next round we will show you a live conversation.
+    </aside>
+  </section>
+
+</div>
+<div class="hint">← → to navigate · F fullscreen</div>
+<script src="deck.js"></script>
+</body>
+</html>
