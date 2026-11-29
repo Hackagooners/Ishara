@@ -19,6 +19,7 @@ person who speaks Darija talk to each other through one phone.
 
 | What | Where |
 | --- | --- |
+| What changed, release by release | [CHANGELOG.md](CHANGELOG.md) |
 | How it is built and why | [ARCHITECTURE.md](ARCHITECTURE.md): components, data flow, API, design decisions, failure handling, privacy, inclusive design |
 | The app | latest [release](https://github.com/Hackagooners/Ishara/releases/latest): `ishara.apk`, the slides, and `ishara-demo.mp4` (a 43 s recorded demo) |
 | Tests | `backend/tests` (pytest), `frontend/src/lib/*.test.ts` (vitest), [`e2e/`](e2e/README.md): the real app in Chrome with hand photos as the camera; all of it runs in [CI](.github/workflows/ci.yml) on every pull request |
