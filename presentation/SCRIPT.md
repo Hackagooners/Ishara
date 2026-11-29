@@ -8,7 +8,7 @@ PowerPoint file** (not a link). The jury also reviews the repository's design an
 Open a deck in a browser (`pitch-3min.html`, `demo-5min.html`): ← → to move, **F** for
 fullscreen, **N** to show the speaker notes of the current slide, **T** to start a rehearsal
 timer (amber in the last 30 s, red when over time). Neither appears in the PDF.
-The PDFs are the same slides.
+The PDFs are the same slides. `cheat-sheet.pdf` fits all of this on one A4 page to keep at hand.
 
 ## How the slides map to the judging (4 × 25 points)
 

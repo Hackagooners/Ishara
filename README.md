@@ -155,7 +155,8 @@ hand if recognition has trouble. **Dire** builds the sentence and says it.
 
 ## Presentations
 
-`presentation/` holds the 3-minute pitch and the 5-minute finalist deck (HTML and PDF), plus
+`presentation/` holds the 3-minute pitch and the 5-minute finalist deck (HTML and PDF), a
+one-page `cheat-sheet.pdf` for the demo, plus
 [`SCRIPT.md`](presentation/SCRIPT.md): what to say on each slide, the live-demo runbook and a
 morning checklist.
 
