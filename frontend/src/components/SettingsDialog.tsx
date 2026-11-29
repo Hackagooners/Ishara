@@ -1,10 +1,17 @@
 import { useState } from 'react'
+import { TEXT_SCALES, type TextScale } from '../hooks/useTextScale'
 import { apiBase, type Health, setApiBase } from '../lib/api'
 import { useT } from '../lib/i18n'
 
-type Props = { online: boolean | null; health: Health | null; onClose: () => void }
+type Props = {
+  online: boolean | null
+  health: Health | null
+  textScale: TextScale
+  setTextScale: (s: TextScale) => void
+  onClose: () => void
+}
 
-export function SettingsDialog({ online, health, onClose }: Props) {
+export function SettingsDialog({ online, health, textScale, setTextScale, onClose }: Props) {
   const t = useT()
   const [url, setUrl] = useState(apiBase())
 
@@ -24,6 +31,24 @@ export function SettingsDialog({ online, health, onClose }: Props) {
           />
         </label>
         <p className="mt-1 text-xs text-slate-500">{t('serverHint')}</p>
+
+        <div className="mt-4">
+          <div className="text-sm font-medium">{t('textSize')}</div>
+          <div className="mt-1 grid grid-cols-3 gap-2" role="radiogroup" aria-label={t('textSize')}>
+            {TEXT_SCALES.map((sc, i) => (
+              <button
+                key={sc}
+                role="radio"
+                aria-checked={textScale === sc}
+                onClick={() => setTextScale(sc)}
+                className={`rounded border py-2 ${textScale === sc ? 'border-sky-600 bg-sky-50 font-semibold' : 'border-slate-300'}`}
+                style={{ fontSize: `${0.9 + i * 0.2}rem` }}
+              >
+                A{'+'.repeat(i)}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <ul className="mt-4 space-y-1 rounded-lg bg-slate-50 p-3 text-sm">
           {(
