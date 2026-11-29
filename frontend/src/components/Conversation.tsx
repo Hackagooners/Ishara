@@ -15,10 +15,10 @@ export function Conversation({ convo, signs }: Props) {
   return (
     <>
       <div className="flex min-h-14 flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2">
-        {convo.glosses.length === 0 && <span className="text-sm text-slate-400">{t('emptyGlosses')}</span>}
+        {convo.glosses.length === 0 && <span className="text-sm text-slate-600">{t('emptyGlosses')}</span>}
         {convo.glosses.map((g, i) => (
           <button key={i} onClick={() => convo.removeAt(i)} className="rounded-full bg-sky-100 px-3 py-1">
-            <span dir="rtl">{g.ar}</span> <span className="text-xs text-slate-500">{g.fr}</span>
+            <span dir="rtl">{g.ar}</span> <span className="text-xs text-slate-600">{g.fr}</span>
           </button>
         ))}
       </div>
@@ -36,7 +36,7 @@ export function Conversation({ convo, signs }: Props) {
         <button
           onClick={() => convo.say().then((said) => said && setPicker(false))}
           disabled={convo.busy || convo.glosses.length === 0}
-          className="rounded-lg bg-sky-600 py-3 text-lg font-semibold text-white disabled:opacity-50"
+          className="rounded-lg bg-sky-700 py-3 text-lg font-semibold text-white disabled:opacity-50"
         >
           {convo.busy ? t('saying') : t('say')}
         </button>
@@ -51,7 +51,7 @@ export function Conversation({ convo, signs }: Props) {
               className="rounded-lg border border-slate-200 bg-white px-2 py-2"
             >
               <div dir="rtl">{s.ar}</div>
-              <div className="text-xs text-slate-500">{s.fr}</div>
+              <div className="text-xs text-slate-600">{s.fr}</div>
             </button>
           ))}
         </div>

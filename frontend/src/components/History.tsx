@@ -15,8 +15,8 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
   const [big, setBig] = useState<Message | null>(null)
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold text-slate-500">{t('history')}</h2>
-      {messages.length === 0 && <p className="text-sm text-slate-400">{t('emptyHistory')}</p>}
+      <h2 className="mb-2 text-sm font-semibold text-slate-600">{t('history')}</h2>
+      {messages.length === 0 && <p className="text-sm text-slate-600">{t('emptyHistory')}</p>}
       <ul className="flex flex-col gap-2" aria-live="polite">
         {messages.map((m) => (
           <li
@@ -25,7 +25,7 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
               m.who === 'signer' ? 'self-end bg-sky-100' : 'self-start bg-amber-100'
             }`}
           >
-            <div className="flex items-center gap-2 text-xs text-slate-500">
+            <div className="flex items-center gap-2 text-xs text-slate-600">
               {t(m.who)}
               {m.who === 'signer' && (
                 <button
@@ -69,7 +69,7 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
               {big.french}
             </span>
           )}
-          <span className="text-sm text-slate-400">{t('tapToClose')}</span>
+          <span className="text-sm text-slate-600">{t('tapToClose')}</span>
         </button>
       )}
     </section>

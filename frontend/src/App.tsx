@@ -129,6 +129,7 @@ export default function App() {
           ))}
         </nav>
 
+        <main className="flex flex-col gap-3">
         <CameraView
           facing={facing}
           onFlip={() => setFacing(facing === 'user' ? 'environment' : 'user')}
@@ -148,6 +149,7 @@ export default function App() {
             onRecord={record}
           />
         )}
+        </main>
 
         {settings && (
           <SettingsDialog

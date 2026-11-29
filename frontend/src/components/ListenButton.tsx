@@ -34,12 +34,16 @@ export function ListenButton({ onText }: { onText: (text: string) => void }) {
   }
 
   const style =
-    state === 'recording' ? 'bg-red-600 animate-pulse' : state === 'working' ? 'bg-slate-500' : 'bg-amber-500'
+    state === 'recording'
+      ? 'bg-red-700 text-white animate-pulse'
+      : state === 'working'
+        ? 'bg-slate-600 text-white'
+        : 'bg-amber-400 text-slate-900'
   return (
     <button
       onClick={toggle}
       disabled={state === 'working'}
-      className={`w-full rounded-lg py-4 text-lg font-semibold text-white ${style}`}
+      className={`w-full rounded-lg py-4 text-lg font-semibold ${style}`}
     >
       {state === 'recording' ? `■ ${t('stopListening')}` : state === 'working' ? t('transcribing') : `🎤 ${t('listen')}`}
     </button>

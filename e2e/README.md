@@ -26,6 +26,11 @@ Taught signs are kept in the Chrome profile (`.profile`, or `PROFILE=...`). `EXP
 `REJECT=...` make a run fail unless its output contains / does not contain a text; the `e2e`
 job in CI uses them on every pull request.
 
+`node a11y.mjs` audits the conversation, sign picker, teach and settings screens, in French and
+Arabic, with [axe-core](https://github.com/dequelabs/axe-core) (WCAG 2.1 A/AA and best
+practices). CI fails on any violation (`FAIL_ON=minor,moderate,serious,critical`). The first audit
+found low-contrast hint texts and mic button, and a missing `main` landmark; all fixed.
+
 What these runs caught before the demo:
 
 - recording a sign saved no samples where WebGL is software-rendered (now uses the CPU path);

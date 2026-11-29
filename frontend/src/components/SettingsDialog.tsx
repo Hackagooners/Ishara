@@ -17,8 +17,16 @@ export function SettingsDialog({ online, health, textScale, setTextScale, onClos
 
   return (
     <div className="fixed inset-0 z-10 grid place-items-center bg-black/40 p-4" onClick={onClose}>
-      <div className="w-full max-w-md rounded-xl bg-white p-4" onClick={(e) => e.stopPropagation()}>
-        <h2 className="mb-3 text-lg font-semibold">{t('settings')}</h2>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        className="w-full max-w-md rounded-xl bg-white p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="settings-title" className="mb-3 text-lg font-semibold">
+          {t('settings')}
+        </h2>
         <label className="block text-sm font-medium">
           {t('server')}
           <input
@@ -30,7 +38,7 @@ export function SettingsDialog({ online, health, textScale, setTextScale, onClos
             className="mt-1 w-full rounded border border-slate-300 px-2 py-2"
           />
         </label>
-        <p className="mt-1 text-xs text-slate-500">{t('serverHint')}</p>
+        <p className="mt-1 text-xs text-slate-600">{t('serverHint')}</p>
 
         <div className="mt-4">
           <div className="text-sm font-medium">{t('textSize')}</div>
@@ -61,7 +69,7 @@ export function SettingsDialog({ online, health, textScale, setTextScale, onClos
           ).map(([k, ok]) => (
             <li key={k} className="flex justify-between">
               <span>{t(k)}</span>
-              <span className={ok ? 'text-green-700' : ok === false ? 'text-amber-700' : 'text-slate-400'}>
+              <span className={ok ? 'text-green-700' : ok === false ? 'text-amber-700' : 'text-slate-600'}>
                 {ok ? `✓ ${t('ready')}` : ok === false ? `… ${t('notReady')}` : '—'}
               </span>
             </li>
@@ -76,7 +84,7 @@ export function SettingsDialog({ online, health, textScale, setTextScale, onClos
               setApiBase(url)
               onClose()
             }}
-            className="rounded bg-sky-600 px-3 py-2 text-white"
+            className="rounded bg-sky-700 px-3 py-2 text-white"
           >
             {t('save')}
           </button>

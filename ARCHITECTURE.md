@@ -155,6 +155,8 @@ Every part degrades instead of breaking the conversation:
   full-screen view of any message to show to the other person.
 - The phone vibrates when a sign is accepted: the signer gets no audio confirmation.
 - New messages are announced to screen readers (`aria-live`).
+- Audited with axe-core (WCAG 2.1 A/AA) on every pull request: 0 violations on the
+  conversation, picker, teach and settings screens, in French and Arabic.
 - Text size (normal / large / very large) in Settings, remembered on the device; the whole
   interface is in `rem`, so everything scales.
 - French and Arabic interface with right-to-left layout; output in Darija (Arabic
