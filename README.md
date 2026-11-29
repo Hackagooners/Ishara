@@ -106,6 +106,7 @@ so a plain `docker compose up -d` in `~/Hackaton/Ishara` includes the overrides.
 
 ```bash
 DEEPSEEK_API_KEY=... deploy/desktop/deploy.sh   # from a laptop on the tailnet; key only the first time
+deploy/desktop/check.sh                          # preflight: every part of the server, OK / FAIL
 ```
 
 It is reachable on the tailnet at `http://100.78.82.98:8787`

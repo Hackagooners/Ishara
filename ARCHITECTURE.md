@@ -113,7 +113,7 @@ responses are JSON except `/api/speak`. All errors use one envelope:
 | `GET /api/health` | — | `{status, llm, tts, stt}`: which parts are ready (the app's header dot is green / amber / red, and ⚙ lists each part) |
 | `POST /api/translate` | `{signs: [{gloss, ar, fr}]}`, 1–32 signs | `{darija, french, source: "llm" \| "fallback"}` |
 | `POST /api/french` | `{text}`, ≤ 600 chars (a Darija transcript) | `{french}`, `null` when unavailable |
-| `POST /api/speak` | `{text}`, ≤ 400 chars | `audio/wav`, or `503 TTS_UNAVAILABLE` |
+| `POST /api/speak` | `{text}`, ≤ 400 chars | `audio/webm` (Opus) if accepted, else `audio/wav`; or `503 TTS_UNAVAILABLE` |
 | `POST /api/transcribe` | multipart `audio` (≤ 10 MB), optional `language` ar/fr | `{text, language}`, or `503 STT_UNAVAILABLE` |
 
 **Sentence building** (`llm.py`). Sign languages have their own grammar; a list of signs
@@ -124,7 +124,10 @@ Arabic script. Anything else, or any network error, falls back to joining the me
 
 **Speech** (`tts.py`). Golha's `/prepare` normalises the text (numbers, French segments)
 and splits it into sentences; `/synth` renders each one; the parts are merged into one
-WAV. Temperature 0.1 so the same sentence sounds the same each time.
+WAV. Temperature 0.1 so the same sentence sounds the same each time. When the client
+accepts `audio/webm` (the app does), the WAV is re-encoded as Opus with PyAV (`audio.py`):
+a sentence goes from ~100 KB to ~10 KB in ~35 ms, which saved about a second per sentence over
+the Tailscale relay (voice over Tailscale: 2.1–3.0 s → ~1.6 s).
 
 **Transcription** (`stt.py`). faster-whisper with `kawtarBld/Morocco-Darija-STT-large-ct2`
 (a CTranslate2 build of a Darija-tuned Whisper large), int8/float16 on the GPU, VAD on.
