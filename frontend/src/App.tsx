@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CameraView, type Overlay } from './components/CameraView'
 import { History, type Message } from './components/History'
+import { ListenButton } from './components/ListenButton'
 import { SettingsDialog } from './components/SettingsDialog'
 import { TeachPanel } from './components/TeachPanel'
 import type { HandFrame } from './hooks/useHandTracker'
@@ -257,6 +258,10 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            <ListenButton
+              onText={(text) => setMessages((m) => [{ id: nextId++, who: 'speaker', darija: text }, ...m])}
+            />
 
             <History messages={messages} onReplay={replay} />
           </>

@@ -30,7 +30,7 @@ def deepseek_reply(content: str):
 
 def test_health():
     with make_client(Settings()) as c:
-        assert c.get("/api/health").json() == {"status": "ok", "llm": False, "tts": False}
+        assert c.get("/api/health").json() == {"status": "ok", "llm": False, "tts": False, "stt": False}
 
 
 def test_translate_without_key_concatenates():
