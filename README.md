@@ -145,7 +145,8 @@ cd backend && uv sync && uv run uvicorn app.main:app --reload --port 8787
 cd frontend && npm install && npm run dev
 ```
 
-Tests: `cd backend && uv run pytest` and `cd frontend && npm test`.
+Tests: `cd backend && uv run pytest` and `cd frontend && npm test`. End-to-end runs with a
+simulated camera and microphone: [`e2e/`](e2e/README.md).
 
 | Variable | Default | Meaning |
 | --- | --- | --- |

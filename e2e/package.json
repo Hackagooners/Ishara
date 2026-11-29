@@ -1,0 +1,9 @@
+{
+  "name": "ishara-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Drives the real app in Chrome with recorded camera and microphone input.",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}
