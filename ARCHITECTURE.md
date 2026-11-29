@@ -48,7 +48,7 @@ Two directions share one screen:
 | Path | What |
 | --- | --- |
 | `frontend/` | React + Vite + TypeScript + Tailwind single-page app; Capacitor Android project in `frontend/android/` |
-| `frontend/src/lib/` | Recognition core, all pure and unit tested: `features.ts` (pose vector), `classifier.ts` (k-NN), `dwell.ts` (hold to confirm), `session.ts` (what happens on each frame), `compose.ts` (offline sentence); API clients, i18n |
+| `frontend/src/lib/` | Recognition core, all pure and unit tested: `features.ts` (pose vector), `augment.ts` (tilt tolerance), `classifier.ts` (k-NN), `dwell.ts` (hold to confirm), `session.ts` (what happens on each frame), `compose.ts` (offline sentence); API clients, i18n |
 | `frontend/src/hooks/` | `useHandTracker` (camera + MediaPipe loop, skeleton, adaptive frame rate), `useConversation` (signs, history, both directions, offline behaviour), `useServerHealth`, `useLanguage` |
 | `frontend/src/components/` | `CameraView`, `Conversation`, `History`, `ListenButton`, `TeachPanel`, `SettingsDialog`; `App.tsx` only wires them together |
 | `backend/app/` | FastAPI service: `llm.py` (DeepSeek), `tts.py` (Golha client), `stt.py` (faster-whisper), `main.py` (routes) |
@@ -82,6 +82,13 @@ every sample is "no known sign". We chose k-NN because:
 - it adapts to the person: their hands, their regional variant, and limited hand
   mobility, with no retraining;
 - it is tiny, deterministic and fast (well under a millisecond for hundreds of samples).
+
+**Tilt tolerance** (`augment.ts`). The pose vector keeps orientation on purpose (some signs
+differ only by it), so a hand tilted a little more than during recording moves away from
+its samples. Every recorded pose is therefore also matched in two copies rotated ±8° in the
+image plane (fingertip distances are rotation-invariant and stay as they are). The copies
+exist only in memory; storage keeps the recorded poses, rounded to 3 decimals, which also
+keeps a full vocabulary well under the browser's storage quota.
 
 **Hold to confirm** (`dwell.ts`). A sign is accepted after being held for 700 ms at
 ≥ 0.6 vote confidence. It is then locked and is not added again until the hand leaves
@@ -183,10 +190,10 @@ to the server over HTTP on the private network.
 
 - `backend/tests`: 25 tests (pytest) for validation, the DeepSeek client and its
   fallbacks, WAV merging, TTS and STT endpoints, with mocked upstreams.
-- `frontend/src/lib/*.test.ts`: 16 tests (vitest) for feature invariance (position, size,
+- `frontend/src/lib/*.test.ts`: 20 tests (vitest) for feature invariance (position, size,
   mirrored hands), the classifier (nearest sign, rejection), the hold-to-confirm state
-  machine, the per-frame session (sampling rate while teaching, accept-once, unknown poses)
-  and the on-phone sentence fallback.
+  machine, the per-frame session (sampling rate while teaching, accept-once, unknown poses),
+  tilt augmentation (a 14° tilt is recognised only with it) and the on-phone sentence fallback.
 - GitHub Actions on every pull request: backend lint (ruff) + tests, frontend lint
   (oxlint) + tests + build, an Android APK build uploaded as an artifact, and an
   end-to-end job that serves the built app from the real API and drives it in headless

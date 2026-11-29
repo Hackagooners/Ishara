@@ -32,8 +32,14 @@ export async function loadModel(): Promise<Model> {
   return emptyModel()
 }
 
+/** Saved rounded (like exports) to stay well inside the browser's storage quota. */
 export function saveModel(m: Model) {
-  localStorage.setItem(KEY, JSON.stringify(m))
+  try {
+    localStorage.setItem(KEY, exportModel(m))
+  } catch (e) {
+    console.error('could not save the signs on this device', e)
+    alert('Stockage plein : exportez vos signes (Apprendre les signes → Exporter).')
+  }
 }
 
 export function parseModel(text: string): Model {
