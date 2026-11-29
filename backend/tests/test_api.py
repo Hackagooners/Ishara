@@ -78,3 +78,25 @@ def test_translate_validation(body):
         r = c.post("/api/translate", json=body)
     assert r.status_code == 400
     assert r.json()["error"]["code"] == "INVALID_REQUEST"
+
+
+def test_french_translation():
+    out = json.dumps({"french": "Le médecin est au premier étage."})
+    with make_client(Settings(deepseek_api_key="k"), deepseek_reply(out)) as c:
+        r = c.post("/api/french", json={"text": "الطبيب كاين فالطابق الأول"})
+    assert r.json() == {"french": "Le médecin est au premier étage."}
+
+
+def test_french_without_key_or_on_error_is_null():
+    with make_client(Settings()) as c:
+        assert c.post("/api/french", json={"text": "سلام"}).json() == {"french": None}
+    with make_client(Settings(deepseek_api_key="k")) as c:
+        assert c.post("/api/french", json={"text": "سلام"}).json() == {"french": None}
+    with make_client(Settings(deepseek_api_key="k"), deepseek_reply(json.dumps({"x": 1}))) as c:
+        assert c.post("/api/french", json={"text": "سلام"}).json() == {"french": None}
+
+
+def test_french_validation():
+    with make_client(Settings()) as c:
+        assert c.post("/api/french", json={"text": ""}).status_code == 400
+        assert c.post("/api/french", json={"text": "x" * 601}).status_code == 400

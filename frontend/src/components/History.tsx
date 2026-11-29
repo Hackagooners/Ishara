@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useT } from '../lib/i18n'
 
 export type Message = {
@@ -11,11 +12,12 @@ export type Message = {
 
 export function History({ messages, onReplay }: { messages: Message[]; onReplay: (m: Message) => void }) {
   const t = useT()
+  const [big, setBig] = useState<Message | null>(null)
   return (
     <section>
       <h2 className="mb-2 text-sm font-semibold text-slate-500">{t('history')}</h2>
       {messages.length === 0 && <p className="text-sm text-slate-400">{t('emptyHistory')}</p>}
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-2" aria-live="polite">
         {messages.map((m) => (
           <li
             key={m.id}
@@ -36,9 +38,14 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
                 </button>
               )}
             </div>
-            <div dir="auto" className={`leading-snug ${m.who === 'speaker' ? 'text-2xl' : 'text-xl'}`}>
+            <button
+              onClick={() => setBig(m)}
+              title={t('enlarge')}
+              dir="auto"
+              className={`block w-full text-start leading-snug ${m.who === 'speaker' ? 'text-2xl' : 'text-xl'}`}
+            >
               {m.darija}
-            </div>
+            </button>
             {m.french && (
               <div dir="ltr" className="text-sm text-slate-600">
                 {m.french}
@@ -47,6 +54,24 @@ export function History({ messages, onReplay }: { messages: Message[]; onReplay:
           </li>
         ))}
       </ul>
+
+      {big && (
+        <button
+          onClick={() => setBig(null)}
+          aria-label={t('close')}
+          className="fixed inset-0 z-20 flex flex-col items-center justify-center gap-6 bg-white p-6 text-center"
+        >
+          <span dir="auto" className="text-5xl leading-tight font-semibold text-slate-900">
+            {big.darija}
+          </span>
+          {big.french && (
+            <span dir="ltr" className="text-3xl text-slate-600">
+              {big.french}
+            </span>
+          )}
+          <span className="text-sm text-slate-400">{t('tapToClose')}</span>
+        </button>
+      )}
     </section>
   )
 }
