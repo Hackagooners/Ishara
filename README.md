@@ -11,6 +11,9 @@ person who speaks Darija talk to each other through one phone.
 - **Hearing person → signer:** the hearing person taps the mic and talks; the
   phone shows what they said, in large text, for the signer to read.
 
+<p align="center"><img src="docs/demo.gif" width="720" alt="Recorded demo: signs become a spoken Darija sentence, the pharmacist's spoken answer appears in Darija and French"></p>
+<p align="center"><sub>Recorded on the deployed app, with simulated inputs (sample hand photos as the camera, synthesised Darija as the microphone). Full video with sound: <code>ishara-demo.mp4</code> on the latest release.</sub></p>
+
 ## For the jury
 
 | What | Where |
