@@ -10,7 +10,7 @@ export async function synthesize(text: string): Promise<string> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text }),
-    signal: AbortSignal.timeout(90000),
+    signal: AbortSignal.timeout(45000),
   })
   if (!res.ok) throw new Error(`tts ${res.status}`)
   return URL.createObjectURL(await res.blob())
