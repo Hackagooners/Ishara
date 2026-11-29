@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CameraView } from './components/CameraView'
 import { Conversation } from './components/Conversation'
 import { SettingsDialog } from './components/SettingsDialog'
@@ -9,6 +9,7 @@ import { useLanguage } from './hooks/useLanguage'
 import { useServerHealth } from './hooks/useServerHealth'
 import { useTextScale } from './hooks/useTextScale'
 import { allReady, type Health, needsServer } from './lib/api'
+import { expandSamples } from './lib/augment'
 import { toFeatures } from './lib/features'
 import { type Key, LangContext, STRINGS } from './lib/i18n'
 import { type Overlay, SignSession } from './lib/session'
@@ -38,9 +39,10 @@ export default function App() {
 
   // The camera loop runs outside React renders, so it reads the latest state from a ref.
   const session = useRef(new SignSession())
-  const live = useRef({ model, tab, phase, selected, lang, lastOverlay: '' })
+  const training = useMemo(() => expandSamples(model.samples), [model.samples])
+  const live = useRef({ model, training, tab, phase, selected, lang, lastOverlay: '' })
   useLayoutEffect(() => {
-    live.current = { ...live.current, model, tab, phase, selected, lang }
+    live.current = { ...live.current, model, training, tab, phase, selected, lang }
   })
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function App() {
     const r = session.current.step(features, performance.now(), {
       mode: L.tab,
       signs: L.model.signs,
-      samples: L.model.samples,
+      samples: L.training,
       recording: L.tab === 'teach' && L.phase === 'recording' ? L.selected : null,
       selected: L.selected,
       text: STRINGS[L.lang],

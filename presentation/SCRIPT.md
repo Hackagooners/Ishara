@@ -29,7 +29,7 @@ The PDFs are the same slides.
 | 0:25 | 2 · Who is left out? | Around 200 000 Moroccans live with some degree of deafness. Interpreters are rare and never at the counter: pharmacy, doctor, bank, police. These are the people everyday services do not reach. |
 | 0:50 | 3 · What stands in the way? | Language: sign language has its own grammar and the pharmacist speaks Darija. Access: interpreters are rare and costly. Writing: Darija has no standard spelling, so notes are slow and exclude many. |
 | 1:15 | 4 · What we built | One phone, two directions. Signs become a spoken Darija sentence; the answer comes back as text in Darija and French. No interpreter, no typing, nothing to install for the pharmacist. |
-| 1:45 | 5 · Proof, not just a pitch | **10-second live mini-demo**: sign أنا and مريض, tap **Dire**, the phone speaks. Then: built this weekend: Android app, GPU server with Darija voice and speech recognition, 41 tests, an end-to-end test on every change; ~2 s from the last sign to the voice. |
+| 1:45 | 5 · Proof, not just a pitch | **10-second live mini-demo**: sign أنا and مريض, tap **Dire**, the phone speaks. Then: built this weekend: Android app, GPU server with Darija voice and speech recognition, 45 tests, an end-to-end test on every change; ~2 s from the last sign to the voice. |
 | 2:25 | 6 · Why it will succeed | Feasible today on one consumer GPU, no per-minute interpreter cost. Private: no video leaves the phone. Personal: any signer teaches a sign in 3 s. First users: pharmacies, hospitals, administrations, with deaf associations. Select us, and we will show you a live conversation. |
 
 If the mini-demo misbehaves, say "we will show it in full in the final" and move on; the slide carries the proof.
@@ -44,7 +44,7 @@ If the mini-demo misbehaves, say "we will show it in full in the final" and move
 | 0:55 | 4 · **Live demo** | See the runbook below (80 s). |
 | 2:15 | 5 · Design and architecture | Phone: hand tracking + recognition, no image uploaded. DeepSeek writes Darija + French, validated, with a fallback. Golha voice and Darija Whisper on our RTX 3060. React + Capacitor, FastAPI, docker compose. |
 | 2:45 | 6 · Recognition without a dataset | No public LSM dataset, so: normalise the pose into 70 numbers, match against the signer's own 3-second recordings, hold 0.7 s to confirm. Honest limit: static hand shapes; next, sequence models for signs in motion. |
-| 3:15 | 7 · Engineering | ~1 s / 0.9 s / 0.6 s, 10 of 12 GB; 41 tests and 4 CI jobs on every PR (backend, frontend, APK, end-to-end run in Chrome with hand photos as the camera); architecture documented in the repo. |
+| 3:15 | 7 · Engineering | ~1 s / 0.9 s / 0.6 s, 10 of 12 GB; 45 tests and 4 CI jobs on every PR (backend, frontend, APK, end-to-end run in Chrome with hand photos as the camera); architecture documented in the repo. |
 | 3:45 | 8 · Designed for inclusion | Readable by both sides (FR/AR, Darija + French), adapts to the signer (variants, limited mobility), never a dead end (picker, phone voice), private. |
 | 4:15 | 9 · Why it will succeed | Free for deaf users; institutions pay for a counter tablet, cheaper than an on-call interpreter; low running cost; pilot → shared LSM dataset → signs in motion. |
 | 4:45 | 10 · Close | Every counter can understand sign language. Thank you; questions welcome. |
