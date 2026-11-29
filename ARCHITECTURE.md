@@ -174,8 +174,10 @@ to the server over HTTP on the private network.
   machine and the on-phone sentence fallback.
 - GitHub Actions on every pull request: backend lint (ruff) + tests, frontend lint
   (oxlint) + tests + build, and an Android APK build uploaded as an artifact.
-- End to end, before the demo: the app was driven in Chrome with real hand photos as the
-  camera and synthesised Darija speech as the microphone, against the deployed server.
+- End to end (`e2e/`): the app is driven in headless Chrome with real hand photos as the
+  camera and synthesised Darija speech as the microphone, against the deployed server:
+  teach → recognise → hold to confirm → sentence → voice, and mic → transcript → French.
+  These runs found four bugs before the demo (listed in `e2e/README.md`).
 
 ## Measured on the demo server
 

@@ -52,13 +52,13 @@ Two people: the **signer** holds the phone (front camera), the **pharmacist** st
 
 1. Signer signs **أنا · مريض · بغيت · الطبيب** (ANA, MRID, BGHIT, TBIB), holding each sign until
    the bar under the camera fills. Tap **Dire**: the phone says the Darija sentence and shows the French.
-2. Pharmacist taps **🎤 Écouter l'interlocuteur**, says *«الطبيب كاين فالطابق الأول»*, taps **Terminer**.
+2. Pharmacist taps **🎤 Écouter l'interlocuteur**, says *«واخا، غادي نعطيك الدوا دابا»* ("OK, I'll give you the medicine now"; short everyday phrases transcribe best), taps **Terminer**.
    The text appears large in the history.
 3. If there is time: **Apprendre les signes** → a sign with 0 samples → **Enregistrer 3 s** →
    **Conversation** → the new sign is recognised.
 
 Backups, in order: a missed sign → **Choisir un signe**; slow server voice → the phone's own voice
-speaks; nothing works → play the recorded demo video (a recorded video is accepted).
+speaks; nothing works → play `ishara-demo.mp4` from the latest release (a recorded video is accepted).
 
 ---
 
@@ -104,6 +104,15 @@ are harder; the transcript is shown so the signer can see what was understood.
 product needs a licensed Darija voice. The speech-recognition model and MediaPipe are Apache-2.0.
 
 ---
+
+## Recorded demo video
+
+`ishara-demo.mp4` (43 s, 1080p, on the v0.3.1 release) is a recording of the deployed app, with
+captions: the signer signs أنا · مريض · الطبيب, **Dire** speaks "أنا مريض، بغيت الطبيب", the pharmacist
+answers "واخا، غادي نعطيك الدوا دابا", the answer appears in Darija and French, then full screen.
+Its inputs are simulated (sample hand photos as the camera, synthesised Darija as the microphone)
+and the video says so. If there is time in the morning, also screen-record a real run on the phone
+with your own hands; it is a stronger backup.
 
 ## Morning checklist
 
