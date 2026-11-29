@@ -42,3 +42,23 @@ export function speakOnDevice(text: string, lang = 'ar-MA'): boolean {
   speechSynthesis.speak(u)
   return true
 }
+
+const words = new Map<string, Promise<string>>()
+
+/**
+ * One signed word, spoken right away. Server voice when it answers (cached per word, so a
+ * repeated sign plays instantly), otherwise the device's voice.
+ */
+export function speakWord(text: string, online: boolean | null) {
+  if (online === false) {
+    speakOnDevice(text)
+    return
+  }
+  let audio = words.get(text)
+  if (!audio) {
+    audio = synthesize(text)
+    words.set(text, audio)
+    audio.catch(() => words.delete(text))
+  }
+  audio.then(play).catch(() => speakOnDevice(text))
+}

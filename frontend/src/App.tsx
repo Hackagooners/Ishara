@@ -7,12 +7,14 @@ import { useConversation } from './hooks/useConversation'
 import type { HandFrame } from './hooks/useHandTracker'
 import { useLanguage } from './hooks/useLanguage'
 import { useServerHealth } from './hooks/useServerHealth'
+import { useSpeakEach } from './hooks/useSpeakEach'
 import { useTextScale } from './hooks/useTextScale'
 import { allReady, type Health, needsServer } from './lib/api'
 import { expandSamples } from './lib/augment'
 import { toFeatures } from './lib/features'
 import { type Key, LangContext, STRINGS } from './lib/i18n'
 import { type Overlay, SignSession } from './lib/session'
+import { speakWord } from './lib/speech'
 import { emptyModel, loadModel, type Model, saveModel } from './lib/store'
 
 type Tab = 'chat' | 'teach'
@@ -24,6 +26,7 @@ const RECORD_MS = 3000
 export default function App() {
   const [lang, setLang] = useLanguage()
   const [textScale, setTextScale] = useTextScale()
+  const [speakEach, setSpeakEach] = useSpeakEach()
   const t = (k: Key) => STRINGS[lang][k]
   const [tab, setTab] = useState<Tab>('chat')
   const [facing, setFacing] = useState<'user' | 'environment'>(() =>
@@ -40,9 +43,9 @@ export default function App() {
   // The camera loop runs outside React renders, so it reads the latest state from a ref.
   const session = useRef(new SignSession())
   const training = useMemo(() => expandSamples(model.samples), [model.samples])
-  const live = useRef({ model, training, tab, phase, selected, lang, lastOverlay: '' })
+  const live = useRef({ model, training, tab, phase, selected, lang, speakEach, online, lastOverlay: '' })
   useLayoutEffect(() => {
-    live.current = { ...live.current, model, training, tab, phase, selected, lang }
+    live.current = { ...live.current, model, training, tab, phase, selected, lang, speakEach, online }
   })
 
   useEffect(() => {
@@ -72,6 +75,7 @@ export default function App() {
     if (r.accepted) {
       convo.add(r.accepted)
       navigator.vibrate?.(40) // the signer cannot hear a confirmation sound
+      if (L.speakEach) speakWord(r.accepted.ar, L.online)
     }
     // Re-render only when what is shown changes (progress in 5 % steps).
     const key = `${r.overlay.label}|${r.overlay.tone}|${Math.round(r.overlay.progress * 20)}`
@@ -165,6 +169,8 @@ export default function App() {
             health={health}
             textScale={textScale}
             setTextScale={setTextScale}
+            speakEach={speakEach}
+            setSpeakEach={setSpeakEach}
             onClose={() => setSettings(false)}
           />
         )}
