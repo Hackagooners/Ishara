@@ -10,12 +10,21 @@ export type Message = {
   speaking?: boolean
 }
 
-export function History({ messages, onReplay }: { messages: Message[]; onReplay: (m: Message) => void }) {
+type Props = { messages: Message[]; onReplay: (m: Message) => void; onClear: () => void }
+
+export function History({ messages, onReplay, onClear }: Props) {
   const t = useT()
   const [big, setBig] = useState<Message | null>(null)
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold text-slate-600">{t('history')}</h2>
+      <div className="mb-2 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-slate-600">{t('history')}</h2>
+        {messages.length > 0 && (
+          <button onClick={onClear} className="rounded px-2 py-1 text-sm text-slate-600 underline">
+            {t('clearHistory')}
+          </button>
+        )}
+      </div>
       {messages.length === 0 && <p className="text-sm text-slate-600">{t('emptyHistory')}</p>}
       <ul className="flex flex-col gap-2" aria-live="polite">
         {messages.map((m) => (

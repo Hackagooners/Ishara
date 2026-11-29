@@ -59,7 +59,7 @@ export function Conversation({ convo, signs }: Props) {
 
       <ListenButton onText={convo.heard} />
 
-      <History messages={convo.messages} onReplay={convo.replay} />
+      <History messages={convo.messages} onReplay={convo.replay} onClear={convo.clearHistory} />
     </>
   )
 }

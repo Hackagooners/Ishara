@@ -137,7 +137,8 @@ with your own hands; it is a stronger backup.
    **Exporter** opens the share sheet: save `model.json` to Drive or send it to yourself.
 4. **Rehearse** the runbook twice. Hold each sign still until the bar is full; lower the hand
    between two identical signs.
-5. Phone volume up, battery charged, screen timeout off.
+5. Phone volume up, battery charged, screen timeout off. After rehearsing, tap
+   **Effacer l'historique** so the jury sees a clean conversation.
 6. **The repository is private.** The jury reviews it, so before submitting either make it public
    (Settings → General → Danger zone → Change visibility) or add the jurors' GitHub accounts as
    collaborators. Check the link in a private browser window.

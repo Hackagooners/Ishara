@@ -34,6 +34,13 @@ async function audit(label, prepare) {
 const click = (t) => p.evaluate((t) => [...document.querySelectorAll('button')].find((x) => x.innerText.includes(t))?.click(), t)
 await audit('conversation (fr)')
 await audit('conversation + picker (fr)', () => click('Choisir'))
+await audit('conversation with messages (fr)', async () => {
+  await click('Choisir')
+  await p.evaluate(() => document.querySelector('.grid-cols-3 button')?.click())
+  await click('Dire')
+  await p.waitForFunction(() => document.querySelectorAll('li').length > 0, { timeout: 30000 })
+  await new Promise((r) => setTimeout(r, 1500))
+})
 await audit('teach (fr)', () => click('Apprendre'))
 await audit('settings (fr)', () => p.evaluate(() => document.querySelector('header button[aria-label]')?.click()))
 await audit('conversation (ar)', async () => {
